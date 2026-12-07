@@ -17,6 +17,8 @@ import { Route as DealersRouteImport } from './routes/dealers'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SunberqAiRouteImport } from './routes/sunberq-ai'
+import { Route as ApiSunberqAiRouteImport } from './routes/api/sunberq-ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +60,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SunberqAiRoute = SunberqAiRouteImport.update({
+  id: '/sunberq-ai',
+  path: '/sunberq-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSunberqAiRoute = ApiSunberqAiRouteImport.update({
+  id: '/api/sunberq-ai',
+  path: '/api/sunberq-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +80,8 @@ export interface FileRoutesByFullPath {
   '/products': typeof ProductsRoute
   '/quote': typeof QuoteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sunberq-ai': typeof SunberqAiRoute
+  '/api/sunberq-ai': typeof ApiSunberqAiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +92,8 @@ export interface FileRoutesByTo {
   '/products': typeof ProductsRoute
   '/quote': typeof QuoteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sunberq-ai': typeof SunberqAiRoute
+  '/api/sunberq-ai': typeof ApiSunberqAiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +105,8 @@ export interface FileRoutesById {
   '/products': typeof ProductsRoute
   '/quote': typeof QuoteRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sunberq-ai': typeof SunberqAiRoute
+  '/api/sunberq-ai': typeof ApiSunberqAiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +119,8 @@ export interface FileRouteTypes {
     | '/products'
     | '/quote'
     | '/sitemap.xml'
+    | '/sunberq-ai'
+    | '/api/sunberq-ai'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +131,8 @@ export interface FileRouteTypes {
     | '/products'
     | '/quote'
     | '/sitemap.xml'
+    | '/sunberq-ai'
+    | '/api/sunberq-ai'
   id:
     | '__root__'
     | '/'
@@ -121,6 +143,8 @@ export interface FileRouteTypes {
     | '/products'
     | '/quote'
     | '/sitemap.xml'
+    | '/sunberq-ai'
+    | '/api/sunberq-ai'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +156,8 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   QuoteRoute: typeof QuoteRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SunberqAiRoute: typeof SunberqAiRoute
+  ApiSunberqAiRoute: typeof ApiSunberqAiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +218,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sunberq-ai': {
+      id: '/sunberq-ai'
+      path: '/sunberq-ai'
+      fullPath: '/sunberq-ai'
+      preLoaderRoute: typeof SunberqAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sunberq-ai': {
+      id: '/api/sunberq-ai'
+      path: '/api/sunberq-ai'
+      fullPath: '/api/sunberq-ai'
+      preLoaderRoute: typeof ApiSunberqAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +244,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   QuoteRoute: QuoteRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SunberqAiRoute: SunberqAiRoute,
+  ApiSunberqAiRoute: ApiSunberqAiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

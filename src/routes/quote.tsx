@@ -1,10 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2, Home as HomeIcon, Building2, Factory,
-  Sprout, Phone, IndianRupee, Sun, Battery, Leaf, Calendar, MapPin, Sparkles, User,
+  Sprout, Phone, IndianRupee, Sun, Battery, MapPin, User,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { quoteContextSchema } from "@/lib/sunberq-ai-context";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -88,7 +89,7 @@ const billRanges = [
 ];
 
 function Quote() {
-  const [screen, setScreen] = useState<"flow" | "result">("flow");
+  const navigate = useNavigate({ from: "/quote" });
   const [step, setStep] = useState(0);
   const [propertyType, setPropertyType] = useState<string | null>(null);
   const [owns, setOwns] = useState<string | null>(null);
@@ -98,7 +99,6 @@ function Quote() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const advance = useRef<number | null>(null);
 
   useEffect(() => () => { if (advance.current) window.clearTimeout(advance.current); }, []);
@@ -129,14 +129,19 @@ function Quote() {
   function submitContact(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
-    setSubmitted(true);
-    setScreen("result");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  // ---------- Result screen ----------
-  if (screen === "result") {
-    return <ResultScreen estimate={estimate} propertyType={propertyType} name={name} pincode={pincode} submitted={submitted} />;
+    const parsedContext = quoteContextSchema.safeParse({
+      propertyType,
+      owns,
+      billRupees: billMid,
+      pincode: pincode.trim(),
+      backup,
+      estimate,
+    });
+    if (!parsedContext.success) return;
+    void navigate({
+      to: "/sunberq-ai",
+      state: { quoteContext: parsedContext.data },
+    });
   }
 
   const progress = Math.round(((step + 1) / flowLength) * 100);
@@ -313,8 +318,8 @@ function Quote() {
             <Question
               q="Where should we send your detailed quote?"
               hint={estimate
-                ? "Your instant estimate is ready — a SunBERQ engineer will refine it after a free site survey."
-                : "Almost done — tell us where to send your detailed quote."}
+                ? "Your instant estimate is ready — continue to SunBERQ AI to explore the system and storage options."
+                : "Almost done — add your details to continue to SunBERQ AI."}
             >
               {estimate && (
                 <div className="mb-6 p-4 rounded-2xl bg-surface-cream border border-border">
@@ -363,7 +368,7 @@ function Quote() {
                   type="submit"
                   className="sm:col-span-2 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground font-semibold shadow-soft hover:-translate-y-0.5 transition-transform"
                 >
-                  See my estimate <ArrowRight className="w-4 h-4" />
+                  Continue to SunBERQ AI <ArrowRight className="w-4 h-4" />
                 </button>
                 <p className="sm:col-span-2 text-xs text-muted-foreground text-center">
                   By continuing you agree to be contacted about your quote. No spam, ever.
@@ -439,106 +444,5 @@ function Mini({ k, v }: { k: string; v: string }) {
       <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{k}</div>
       <div className="mt-0.5 font-bold">{v}</div>
     </div>
-  );
-}
-
-function ResultScreen({
-  estimate, propertyType, name, pincode, submitted,
-}: {
-  estimate: Estimate | null;
-  propertyType: string | null;
-  name: string;
-  pincode: string;
-  submitted: boolean;
-}) {
-  return (
-    <section className="min-h-screen pt-28 sm:pt-32 pb-20 bg-surface-cream/60">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl bg-card border border-border shadow-soft p-6 sm:p-10">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground inline-flex items-center justify-center shadow-soft">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                {submitted ? `Thanks${name ? `, ${name.split(" ")[0]}` : ""} — here's your estimate.` : "Your SunBERQ estimate"}
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                {pincode ? `${pincode} · ` : ""}{propertyType ?? "Residential"} · Engineered for your bill and roof.
-              </p>
-            </div>
-          </div>
-
-          {estimate ? (
-            <>
-              <div className="mt-8 grid sm:grid-cols-2 gap-3">
-                {[
-                  { icon: Sun, k: "Recommended system", v: `${estimate.systemKw} kW`, sub: "Mono PERC / TOPCon modules" },
-                  { icon: IndianRupee, k: "Indicative cost", v: `₹ ${estimate.cost.toLocaleString("en-IN")}`, sub: "Turnkey, installed" },
-                  { icon: Sparkles, k: "PM Surya Ghar subsidy", v: `₹ ${estimate.subsidy.toLocaleString("en-IN")}`, sub: estimate.subsidy ? "Direct benefit transfer" : "Not applicable for this property type" },
-                  { icon: IndianRupee, k: "Net investment", v: `₹ ${estimate.net.toLocaleString("en-IN")}`, sub: "After subsidy" },
-                  { icon: IndianRupee, k: "Monthly savings", v: `₹ ${estimate.monthlySavings.toLocaleString("en-IN")}`, sub: "≈ 90% of your current bill" },
-                  { icon: Calendar, k: "Payback period", v: `${estimate.paybackYears} yrs`, sub: "Then 20+ years of near-free power" },
-                  { icon: Battery, k: "Suggested battery", v: estimate.batteryKwh ? `${estimate.batteryKwh} kWh LFP` : "Grid-tied (no battery)", sub: "LiFePO₄ · ~6,000 cycles" },
-                  { icon: Leaf, k: "CO₂ saved / year", v: `${estimate.co2} tonnes`, sub: `${estimate.annualKwh.toLocaleString("en-IN")} kWh generated` },
-                ].map((c) => (
-                  <div key={c.k} className="p-5 rounded-2xl border border-border bg-surface-cream">
-                    <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-muted-foreground">
-                      <c.icon className="w-3.5 h-3.5 text-primary" /> {c.k}
-                    </div>
-                    <div className="mt-1.5 text-xl font-display font-bold">{c.v}</div>
-                    <div className="text-xs text-muted-foreground mt-0.5">{c.sub}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 p-6 rounded-2xl bg-primary text-primary-foreground">
-                <div className="font-bold text-lg">What happens next</div>
-                <ol className="mt-3 space-y-2 text-sm text-primary-foreground/90 list-none">
-                  {[
-                    "A SunBERQ engineer calls you within one business day to confirm details.",
-                    "We schedule your free site survey (48-hour window).",
-                    "You get a custom system design, final pricing and net-metering paperwork — no obligation.",
-                  ].map((t, i) => (
-                    <li key={i} className="flex gap-2.5">
-                      <span className="mt-0.5 w-5 h-5 rounded-full bg-primary-foreground/20 inline-flex items-center justify-center text-[11px] font-bold shrink-0">{i + 1}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
-                <div className="mt-5 flex flex-col sm:flex-row gap-3">
-                  <a
-                    href={PHONE_HREF}
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-card text-foreground font-semibold shadow-soft"
-                  >
-                    <Phone className="w-4 h-4" /> Call us now — {PHONE}
-                  </a>
-                  <Link
-                    to="/"
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full border border-primary-foreground/40 text-primary-foreground font-semibold hover:bg-primary-foreground/10 transition-colors"
-                  >
-                    Back to home
-                  </Link>
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="mt-8 text-center py-6">
-              <h3 className="text-xl font-bold">Your request is in.</h3>
-              <p className="mt-2 text-muted-foreground max-w-md mx-auto">
-                Your bill is on the lower side, so we'll size your system after a quick call. A SunBERQ engineer will reach out within one business day.
-              </p>
-              <a href={PHONE_HREF} className="mt-5 inline-flex items-center gap-2 h-11 px-5 rounded-full bg-primary text-primary-foreground font-semibold shadow-soft">
-                <Phone className="w-4 h-4" /> Call us now — {PHONE}
-              </a>
-            </div>
-          )}
-
-          <p className="mt-6 text-[11px] text-muted-foreground">
-            * Indicative figures based on ₹8/kWh average tariff, 4.5 peak sun-hours and standard installation. Final design, cost and subsidy depend on site survey, sanctioned load and discom policy.
-          </p>
-        </div>
-      </div>
-    </section>
   );
 }

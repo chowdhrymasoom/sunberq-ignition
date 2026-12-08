@@ -27,6 +27,12 @@ export const quoteContextSchema = z.object({
 
 export type QuoteContext = z.infer<typeof quoteContextSchema>;
 
+declare module "@tanstack/history" {
+  interface HistoryState {
+    quoteContext?: QuoteContext;
+  }
+}
+
 const messagePartSchema = z.object({ type: z.string() }).passthrough();
 
 export const sunberqChatRequestSchema = z.object({

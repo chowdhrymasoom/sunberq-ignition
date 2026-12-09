@@ -36,11 +36,13 @@ declare module "@tanstack/history" {
 const messagePartSchema = z.object({ type: z.string() }).passthrough();
 
 export const sunberqChatRequestSchema = z.object({
-  messages: z.array(
-    z.object({
-      role: z.enum(["user", "assistant"]),
-      parts: z.array(messagePartSchema),
-    }),
-  ).min(1),
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        parts: z.array(messagePartSchema),
+      }),
+    )
+    .min(1),
   quoteContext: quoteContextSchema.nullable().optional(),
 });

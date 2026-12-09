@@ -1,14 +1,7 @@
 import { useChat } from "@ai-sdk/react";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { DefaultChatTransport } from "ai";
-import {
-  ArrowUpRight,
-  BatteryCharging,
-  MessageCircle,
-  MapPin,
-  Phone,
-  Sun,
-} from "lucide-react";
+import { ArrowUpRight, BatteryCharging, MessageCircle, MapPin, Phone, Sun } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Conversation,
@@ -16,11 +9,7 @@ import {
   ConversationEmptyState,
   ConversationScrollButton,
 } from "@/components/ai-elements/conversation";
-import {
-  Message,
-  MessageContent,
-  MessageResponse,
-} from "@/components/ai-elements/message";
+import { Message, MessageContent, MessageResponse } from "@/components/ai-elements/message";
 import {
   PromptInput,
   PromptInputFooter,
@@ -31,10 +20,7 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
-import {
-  quoteContextSchema,
-  type QuoteContext,
-} from "@/lib/sunberq-ai-context";
+import { quoteContextSchema, type QuoteContext } from "@/lib/sunberq-ai-context";
 
 const PHONE = "+91 97193 58578";
 const PHONE_HREF = "tel:+919719358578";
@@ -52,8 +38,7 @@ export const Route = createFileRoute("/sunberq-ai")({
       { property: "og:title", content: "SunBERQ AI — Your Solar Advisor" },
       {
         property: "og:description",
-        content:
-          "Talk through your SunBERQ solar estimate with a product-focused solar advisor.",
+        content: "Talk through your SunBERQ solar estimate with a product-focused solar advisor.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -95,9 +80,11 @@ function formatRupees(value: number) {
 
 function EstimateMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-0 py-2 sm:px-4">
-      <div className="text-xs font-medium text-muted-foreground">{label}</div>
-      <div className="mt-1 break-words font-display text-lg font-bold text-foreground">
+    <div className="min-w-0 py-1 sm:px-4 sm:py-2">
+      <div className="text-[11px] font-medium text-muted-foreground sm:text-xs">
+        {label}
+      </div>
+      <div className="mt-0.5 break-words font-display text-base font-bold text-foreground sm:mt-1 sm:text-lg">
         {value}
       </div>
     </div>
@@ -109,19 +96,10 @@ function SunberqAI() {
   const [quoteContext, setQuoteContext] = useState<QuoteContext | null>(null);
   const [input, setInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-  const transport = useMemo(
-    () => new DefaultChatTransport({ api: "/api/sunberq-ai" }),
-    [],
-  );
-  const {
-    messages,
-    sendMessage,
-    status,
-    stop,
-    error,
-    clearError,
-    regenerate,
-  } = useChat({ transport });
+  const transport = useMemo(() => new DefaultChatTransport({ api: "/api/sunberq-ai" }), []);
+  const { messages, sendMessage, status, stop, error, clearError, regenerate } = useChat({
+    transport,
+  });
 
   useEffect(() => {
     setQuoteContext(readQuoteContext(location.state));
@@ -129,7 +107,7 @@ function SunberqAI() {
 
   useEffect(() => {
     if (status === "ready") {
-      textareaRef.current?.focus();
+      textareaRef.current?.focus({ preventScroll: true });
     }
   }, [status]);
 
@@ -139,11 +117,8 @@ function SunberqAI() {
 
     clearError();
     setInput("");
-    void sendMessage(
-      { text: trimmed },
-      { body: { quoteContext } },
-    );
-    requestAnimationFrame(() => textareaRef.current?.focus());
+    void sendMessage({ text: trimmed }, { body: { quoteContext } });
+    requestAnimationFrame(() => textareaRef.current?.focus({ preventScroll: true }));
   }
 
   function handleSubmit(message: PromptInputMessage) {
@@ -155,19 +130,35 @@ function SunberqAI() {
   const estimate = quoteContext?.estimate;
 
   return (
-    <section className="min-h-screen bg-background pb-16 pt-28 sm:pt-32">
+    <section className="min-h-screen bg-background pb-16 pt-24 sm:pt-32">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <header className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <header className="flex items-center justify-between gap-3 border-b border-border pb-4 sm:pb-5">
           <div className="flex min-w-0 items-center gap-3">
-            <Logo variant="dark" size="md" showWordmark={false} />
+            <Logo variant="dark" size="sm" showWordmark={false} />
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase text-primary">SunBERQ AI</p>
-              <h1 className="mt-1 text-2xl font-bold leading-tight sm:text-3xl">
+              <h1 className="mt-1 text-xl font-bold leading-tight sm:text-3xl">
                 Your solar advisor
               </h1>
             </div>
           </div>
-          <Button asChild size="sm" variant="outline" className="shrink-0">
+          <Button asChild size="icon" variant="outline" className="shrink-0 sm:hidden">
+            <a
+              href={VENDOR_DIRECTORY}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Approved vendors"
+              title="Open approved vendor directory"
+            >
+              <MapPin aria-hidden="true" />
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="sm"
+            variant="outline"
+            className="hidden shrink-0 sm:inline-flex"
+          >
             <a href={VENDOR_DIRECTORY} target="_blank" rel="noopener noreferrer">
               <MapPin aria-hidden="true" />
               Approved vendors
@@ -177,11 +168,11 @@ function SunberqAI() {
         </header>
 
         {quoteContext && (
-          <section className="border-b border-border py-4" aria-label="Your solar estimate">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
+          <section className="border-b border-border py-3 sm:py-4" aria-label="Your solar estimate">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
                 <p className="text-xs font-bold uppercase text-primary">Your estimate</p>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="text-xs text-muted-foreground sm:text-sm">
                   {quoteContext.propertyType ?? "Solar project"}
                   {quoteContext.pincode ? ` · ${quoteContext.pincode}` : ""}
                 </p>
@@ -191,15 +182,9 @@ function SunberqAI() {
               </Button>
             </div>
             {estimate ? (
-              <div className="mt-3 grid grid-cols-2 gap-x-3 border-t border-border pt-2 sm:grid-cols-4 sm:divide-x sm:divide-border sm:border-t-0 sm:pt-0">
-                <EstimateMetric
-                  label="Recommended system"
-                  value={`${estimate.systemKw} kW`}
-                />
-                <EstimateMetric
-                  label="Net investment*"
-                  value={formatRupees(estimate.net)}
-                />
+              <div className="mt-2 grid grid-cols-2 gap-x-3 border-t border-border pt-1.5 sm:grid-cols-4 sm:divide-x sm:divide-border sm:border-t-0 sm:pt-0">
+                <EstimateMetric label="Recommended system" value={`${estimate.systemKw} kW`} />
+                <EstimateMetric label="Net investment*" value={formatRupees(estimate.net)} />
                 <EstimateMetric
                   label="Monthly savings*"
                   value={formatRupees(estimate.monthlySavings)}
@@ -214,13 +199,14 @@ function SunberqAI() {
                 Your estimate details will appear here after the quote questions are complete.
               </p>
             )}
-            <p className="mt-2 text-xs text-muted-foreground">
-              * Indicative only. Final design, cost, savings, and subsidy depend on a site survey and local DISCOM rules.
+            <p className="mt-1 text-[11px] text-muted-foreground sm:mt-2 sm:text-xs">
+              * Indicative only. Final design, cost, savings, and subsidy depend on a site survey
+              and local DISCOM rules.
             </p>
           </section>
         )}
 
-        <div className="mx-auto mt-6 flex h-[68vh] min-h-[460px] max-h-[720px] max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-soft">
+        <div className="mx-auto mt-4 flex h-[58vh] min-h-[400px] max-h-[720px] max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-soft sm:mt-6 sm:h-[54vh] sm:min-h-[480px]">
           <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <Logo variant="dark" size="sm" showWordmark={false} />
@@ -244,7 +230,7 @@ function SunberqAI() {
               {messages.length === 0 ? (
                 <>
                   <ConversationEmptyState
-                    className="min-h-[230px]"
+                    className="min-h-[130px] sm:min-h-[230px]"
                     icon={<Logo variant="dark" size="sm" showWordmark={false} />}
                     title="I'm SunBERQ AI"
                     description={
@@ -253,7 +239,7 @@ function SunberqAI() {
                         : "Tell me about your property and electricity use, and I’ll help you explore solar options."
                     }
                   />
-                  <div className="flex flex-wrap justify-center gap-2 px-1 pb-2">
+                  <div className="flex flex-wrap justify-center gap-1.5 px-1 pb-2 sm:gap-2">
                     {suggestions.map((suggestion) => (
                       <Button
                         key={suggestion.label}
@@ -315,16 +301,15 @@ function SunberqAI() {
 
           <div className="border-t border-border bg-background p-3 sm:p-4">
             {error && (
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm" role="status">
+              <div
+                className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm"
+                role="status"
+              >
                 <p className="min-w-0 text-foreground">
-                  The no-cost Groq limit may have been reached. Try later, or call SunBERQ at {PHONE}.
+                  The no-cost Groq limit may have been reached. Try later, or call SunBERQ at{" "}
+                  {PHONE}.
                 </p>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => void regenerate()}
-                >
+                <Button type="button" size="sm" variant="outline" onClick={() => void regenerate()}>
                   Try again
                 </Button>
               </div>
@@ -332,7 +317,6 @@ function SunberqAI() {
             <PromptInput onSubmit={handleSubmit}>
               <PromptInputTextarea
                 ref={textareaRef}
-                autoFocus
                 aria-label="Message SunBERQ AI"
                 placeholder="Ask about your system, savings, or storage…"
                 value={input}

@@ -1,6 +1,10 @@
+import { useLocation } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 
 export function FloatingCTA() {
+  const { pathname } = useLocation();
+  if (pathname === "/sunberq-ai") return null;
+
   return (
     <a
       href="https://wa.me/919719358578"

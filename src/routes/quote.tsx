@@ -1,8 +1,19 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft, ArrowRight, CheckCircle2, Home as HomeIcon, Building2, Factory,
-  Sprout, Phone, IndianRupee, Sun, Battery, MapPin, User,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Home as HomeIcon,
+  Building2,
+  Factory,
+  Sprout,
+  Phone,
+  IndianRupee,
+  Sun,
+  Battery,
+  MapPin,
+  User,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { quoteContextSchema } from "@/lib/sunberq-ai-context";
@@ -11,9 +22,16 @@ export const Route = createFileRoute("/quote")({
   head: () => ({
     meta: [
       { title: "Get Your Free Solar Estimate — 2 Minutes | SunBERQ" },
-      { name: "description", content: "Answer a few quick questions and get an instant solar estimate — recommended system size, PM Surya Ghar subsidy, monthly savings and payback period. Free, no obligation." },
+      {
+        name: "description",
+        content:
+          "Answer a few quick questions and get an instant solar estimate — recommended system size, PM Surya Ghar subsidy, monthly savings and payback period. Free, no obligation.",
+      },
       { property: "og:title", content: "Get Your Free Solar Estimate — SunBERQ" },
-      { property: "og:description", content: "Instant system size, subsidy and payback estimate in under 2 minutes." },
+      {
+        property: "og:description",
+        content: "Instant system size, subsidy and payback estimate in under 2 minutes.",
+      },
       { property: "og:url", content: "/quote" },
     ],
     links: [{ rel: "canonical", href: "/quote" }],
@@ -67,7 +85,14 @@ function buildEstimate(billRupees: number, propertyType: string, backup: string)
   const paybackYears = Math.max(2, +(net / (monthlySavings * 12)).toFixed(1));
   const annualKwh = Math.round(systemKw * 4.5 * 365);
   const co2 = +((annualKwh * 0.82) / 1000).toFixed(2);
-  const batteryKwh = backup === "No backup" ? 0 : backup === "Critical loads only" ? 5 : backup === "Whole home" ? 10 : 25;
+  const batteryKwh =
+    backup === "No backup"
+      ? 0
+      : backup === "Critical loads only"
+        ? 5
+        : backup === "Whole home"
+          ? 10
+          : 25;
   return { systemKw, cost, subsidy, net, monthlySavings, paybackYears, annualKwh, co2, batteryKwh };
 }
 
@@ -101,7 +126,12 @@ function Quote() {
   const [email, setEmail] = useState("");
   const advance = useRef<number | null>(null);
 
-  useEffect(() => () => { if (advance.current) window.clearTimeout(advance.current); }, []);
+  useEffect(
+    () => () => {
+      if (advance.current) window.clearTimeout(advance.current);
+    },
+    [],
+  );
 
   // Flow: 0 property · 1 ownership (home only) · 2 backup · 3 bill · 4 location · 5 contact
   const flowLength = propertyType === "Residential" ? 6 : 5;
@@ -223,7 +253,8 @@ function Quote() {
               {owns === "rent" && (
                 <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground bg-surface-cream border border-border rounded-xl p-3">
                   <MapPin className="w-4 h-4 text-primary shrink-0" />
-                  Rented properties can still go solar — we'll coordinate directly with your landlord during the free site survey.
+                  Rented properties can still go solar — we'll coordinate directly with your
+                  landlord during the free site survey.
                 </div>
               )}
             </Question>
@@ -237,10 +268,30 @@ function Quote() {
             >
               <div className="grid gap-3">
                 {[
-                  { key: "No backup", icon: Sun, label: "Grid-tied only", desc: "Lowest cost — no battery" },
-                  { key: "Critical loads only", icon: Battery, label: "Critical loads", desc: "Lights, fans, Wi-Fi & fridge stay on" },
-                  { key: "Whole home", icon: Battery, label: "Whole property", desc: "Everything runs through the battery" },
-                  { key: "Industrial backup", icon: Factory, label: "Industrial backup", desc: "Large-capacity storage for machinery" },
+                  {
+                    key: "No backup",
+                    icon: Sun,
+                    label: "Grid-tied only",
+                    desc: "Lowest cost — no battery",
+                  },
+                  {
+                    key: "Critical loads only",
+                    icon: Battery,
+                    label: "Critical loads",
+                    desc: "Lights, fans, Wi-Fi & fridge stay on",
+                  },
+                  {
+                    key: "Whole home",
+                    icon: Battery,
+                    label: "Whole property",
+                    desc: "Everything runs through the battery",
+                  },
+                  {
+                    key: "Industrial backup",
+                    icon: Factory,
+                    label: "Industrial backup",
+                    desc: "Large-capacity storage for machinery",
+                  },
                 ].map((o) => (
                   <OptionCard
                     key={o.key}
@@ -290,7 +341,9 @@ function Quote() {
                 }}
                 className="mt-6"
               >
-                <label className="text-sm font-medium" htmlFor="pincode">City, town or PIN code</label>
+                <label className="text-sm font-medium" htmlFor="pincode">
+                  City, town or PIN code
+                </label>
                 <input
                   id="pincode"
                   value={pincode}
@@ -317,13 +370,17 @@ function Quote() {
           {step === contactIndex && (
             <Question
               q="Where should we send your detailed quote?"
-              hint={estimate
-                ? "Your instant estimate is ready — continue to SunBERQ AI to explore the system and storage options."
-                : "Almost done — add your details to continue to SunBERQ AI."}
+              hint={
+                estimate
+                  ? "Your instant estimate is ready — continue to SunBERQ AI to explore the system and storage options."
+                  : "Almost done — add your details to continue to SunBERQ AI."
+              }
             >
               {estimate && (
                 <div className="mb-6 p-4 rounded-2xl bg-surface-cream border border-border">
-                  <div className="text-xs font-semibold tracking-wider uppercase text-primary">Your instant estimate</div>
+                  <div className="text-xs font-semibold tracking-wider uppercase text-primary">
+                    Your instant estimate
+                  </div>
                   <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
                     <Mini k="System" v={`${estimate.systemKw} kW`} />
                     <Mini k="Subsidy" v={`₹${(estimate.subsidy / 1000).toFixed(0)}k`} />
@@ -333,7 +390,9 @@ function Quote() {
               )}
               <form onSubmit={submitContact} className="grid sm:grid-cols-2 gap-4 mt-2">
                 <div>
-                  <label className="text-sm font-medium" htmlFor="cname">Full name</label>
+                  <label className="text-sm font-medium" htmlFor="cname">
+                    Full name
+                  </label>
                   <input
                     id="cname"
                     value={name}
@@ -343,7 +402,9 @@ function Quote() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium" htmlFor="cphone">Phone number</label>
+                  <label className="text-sm font-medium" htmlFor="cphone">
+                    Phone number
+                  </label>
                   <input
                     id="cphone"
                     type="tel"
@@ -355,7 +416,9 @@ function Quote() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm font-medium" htmlFor="cemail">Email (optional)</label>
+                  <label className="text-sm font-medium" htmlFor="cemail">
+                    Email (optional)
+                  </label>
                   <input
                     id="cemail"
                     type="email"
@@ -380,9 +443,16 @@ function Quote() {
 
         {/* Assurances */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> 100% free</span>
-          <span className="inline-flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-primary" /> No obligation</span>
-          <a href={PHONE_HREF} className="inline-flex items-center gap-2 font-medium text-foreground hover:text-primary transition-colors">
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-primary" /> 100% free
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-primary" /> No obligation
+          </span>
+          <a
+            href={PHONE_HREF}
+            className="inline-flex items-center gap-2 font-medium text-foreground hover:text-primary transition-colors"
+          >
             <Phone className="w-4 h-4 text-primary" /> {PHONE}
           </a>
         </div>
@@ -402,7 +472,13 @@ function Question({ q, hint, children }: { q: string; hint?: string; children: R
 }
 
 function OptionCard({
-  selected, onClick, icon, label, desc, wide, compact,
+  selected,
+  onClick,
+  icon,
+  label,
+  desc,
+  wide,
+  compact,
 }: {
   selected: boolean;
   onClick: () => void;
@@ -423,7 +499,9 @@ function OptionCard({
       } ${wide ? "flex items-center gap-4" : ""}`}
     >
       {!wide && (
-        <div className={`${compact ? "w-8 h-8" : "w-10 h-10"} rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center`}>
+        <div
+          className={`${compact ? "w-8 h-8" : "w-10 h-10"} rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center`}
+        >
           {icon}
         </div>
       )}
@@ -441,7 +519,9 @@ function OptionCard({
 function Mini({ k, v }: { k: string; v: string }) {
   return (
     <div>
-      <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{k}</div>
+      <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        {k}
+      </div>
       <div className="mt-0.5 font-bold">{v}</div>
     </div>
   );

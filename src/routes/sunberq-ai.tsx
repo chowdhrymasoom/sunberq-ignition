@@ -81,9 +81,7 @@ function formatRupees(value: number) {
 function EstimateMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0 py-1 sm:px-4 sm:py-2">
-      <div className="text-[11px] font-medium text-muted-foreground sm:text-xs">
-        {label}
-      </div>
+      <div className="text-[11px] font-medium text-muted-foreground sm:text-xs">{label}</div>
       <div className="mt-0.5 break-words font-display text-base font-bold text-foreground sm:mt-1 sm:text-lg">
         {value}
       </div>
@@ -153,12 +151,7 @@ function SunberqAI() {
               <MapPin aria-hidden="true" />
             </a>
           </Button>
-          <Button
-            asChild
-            size="sm"
-            variant="outline"
-            className="hidden shrink-0 sm:inline-flex"
-          >
+          <Button asChild size="sm" variant="outline" className="hidden shrink-0 sm:inline-flex">
             <a href={VENDOR_DIRECTORY} target="_blank" rel="noopener noreferrer">
               <MapPin aria-hidden="true" />
               Approved vendors

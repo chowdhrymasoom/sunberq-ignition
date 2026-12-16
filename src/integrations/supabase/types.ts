@@ -14,7 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      solar_enquiries: {
+        Row: {
+          backup: string | null
+          bill_rupees: number | null
+          created_at: string
+          email: string | null
+          estimate: Json | null
+          id: string
+          name: string
+          ownership: string | null
+          phone: string
+          pincode: string | null
+          property_type: string | null
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          backup?: string | null
+          bill_rupees?: number | null
+          created_at?: string
+          email?: string | null
+          estimate?: Json | null
+          id?: string
+          name: string
+          ownership?: string | null
+          phone: string
+          pincode?: string | null
+          property_type?: string | null
+          source?: string
+        }
+        Update: {
+          backup?: string | null
+          bill_rupees?: number | null
+          created_at?: string
+          email?: string | null
+          estimate?: Json | null
+          id?: string
+          name?: string
+          ownership?: string | null
+          phone?: string
+          pincode?: string | null
+          property_type?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

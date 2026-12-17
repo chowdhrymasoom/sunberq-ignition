@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { quoteContextSchema } from "@/lib/sunberq-ai-context";
+import { buildEstimate, type PropertyType } from "@/lib/solar-estimate";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -33,6 +35,8 @@ export const Route = createFileRoute("/quote")({
         content: "Instant system size, subsidy and payback estimate in under 2 minutes.",
       },
       { property: "og:url", content: "/quote" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/quote" }],
   }),
@@ -42,66 +46,27 @@ export const Route = createFileRoute("/quote")({
 const PHONE = "+91 97193 58578";
 const PHONE_HREF = "tel:+919719358578";
 
-// ---- Estimation model (shared with the homepage calculator) ----
-const RATE_PER_KW: Record<string, number> = {
-  Residential: 55000,
-  Commercial: 48000,
-  Industrial: 42000,
-  Agriculture: 50000,
-  Institution: 50000,
-};
-
-function subsidyFor(kW: number) {
-  if (kW <= 0) return 0;
-  if (kW < 2) return 30000;
-  if (kW < 3) return 60000;
-  return 78000;
-}
-
-type Estimate = {
-  systemKw: number;
-  cost: number;
-  subsidy: number;
-  net: number;
-  monthlySavings: number;
-  paybackYears: number;
-  annualKwh: number;
-  co2: number;
-  batteryKwh: number;
-};
-
-function buildEstimate(billRupees: number, propertyType: string, backup: string): Estimate | null {
-  if (!billRupees || billRupees < 500) return null;
-  const tariff = 8; // ₹/kWh average
-  const monthlyKwh = billRupees / tariff;
-  const dailyKwh = monthlyKwh / 30;
-  const sunHours = 4.5;
-  const systemKw = Math.max(1, Math.round((dailyKwh / sunHours) * 2) / 2); // 0.5 kW steps
-  const ratePerKw = RATE_PER_KW[propertyType] ?? 55000;
-  const cost = Math.round(systemKw * ratePerKw);
-  const subsidy = propertyType === "Residential" ? subsidyFor(systemKw) : 0;
-  const net = Math.max(0, cost - subsidy);
-  const monthlySavings = Math.round(billRupees * 0.9);
-  const paybackYears = Math.max(2, +(net / (monthlySavings * 12)).toFixed(1));
-  const annualKwh = Math.round(systemKw * 4.5 * 365);
-  const co2 = +((annualKwh * 0.82) / 1000).toFixed(2);
-  const batteryKwh =
-    backup === "No backup"
-      ? 0
-      : backup === "Critical loads only"
-        ? 5
-        : backup === "Whole home"
-          ? 10
-          : 25;
-  return { systemKw, cost, subsidy, net, monthlySavings, paybackYears, annualKwh, co2, batteryKwh };
-}
-
 // ---- Wizard content ----
 const propertyOptions = [
-  { key: "Residential", icon: HomeIcon, label: "Home", desc: "House, villa or apartment" },
-  { key: "Commercial", icon: Building2, label: "Business", desc: "Office, retail or warehouse" },
-  { key: "Industrial", icon: Factory, label: "Factory", desc: "Manufacturing or processing" },
-  { key: "Agriculture", icon: Sprout, label: "Farm", desc: "Solar pumps, farm-edge power" },
+  { key: "Residential" as const, icon: HomeIcon, label: "Home", desc: "House, villa or apartment" },
+  {
+    key: "Commercial" as const,
+    icon: Building2,
+    label: "Business",
+    desc: "Office, retail or warehouse",
+  },
+  {
+    key: "Industrial" as const,
+    icon: Factory,
+    label: "Factory",
+    desc: "Manufacturing or processing",
+  },
+  {
+    key: "Agriculture" as const,
+    icon: Sprout,
+    label: "Farm",
+    desc: "Solar pumps, farm-edge power",
+  },
 ];
 
 const billRanges = [
@@ -116,7 +81,7 @@ const billRanges = [
 function Quote() {
   const navigate = useNavigate({ from: "/quote" });
   const [step, setStep] = useState(0);
-  const [propertyType, setPropertyType] = useState<string | null>(null);
+  const [propertyType, setPropertyType] = useState<PropertyType | null>(null);
   const [owns, setOwns] = useState<string | null>(null);
   const [billMid, setBillMid] = useState<number | null>(null);
   const [pincode, setPincode] = useState("");
@@ -124,6 +89,8 @@ function Quote() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const advance = useRef<number | null>(null);
 
   useEffect(
@@ -156,7 +123,7 @@ function Quote() {
     advance.current = window.setTimeout(goNext, delay);
   }
 
-  function submitContact(e: React.FormEvent) {
+  async function submitContact(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
     const parsedContext = quoteContextSchema.safeParse({
@@ -168,10 +135,29 @@ function Quote() {
       estimate,
     });
     if (!parsedContext.success) return;
-    void navigate({
-      to: "/sunberq-ai",
-      state: { quoteContext: parsedContext.data },
-    });
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          quoteContext: parsedContext.data,
+          source: "quote",
+        }),
+      });
+      if (!response.ok) throw new Error("Enquiry unavailable");
+      await navigate({ to: "/sunberq-ai/chat", state: { quoteContext: parsedContext.data } });
+    } catch {
+      setSubmitError(
+        "Your enquiry could not be submitted. Please check your phone number and try again, or call +91 97193 58578.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const progress = Math.round(((step + 1) / flowLength) * 100);
@@ -198,13 +184,13 @@ function Quote() {
         {/* Card */}
         <div className="mt-8 rounded-3xl bg-card border border-border shadow-soft p-6 sm:p-10">
           {step > 0 && (
-            <button
+            <Button
               type="button"
               onClick={goBack}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
             >
               <ArrowLeft className="w-4 h-4" /> Back
-            </button>
+            </Button>
           )}
 
           {/* 0 — Property type */}
@@ -232,7 +218,7 @@ function Quote() {
           {step === 1 && propertyType === "Residential" && (
             <Question
               q="Do you own the property?"
-              hint="PM Surya Ghar subsidy is available to homeowners who own their roof."
+              hint="Ownership and roof access affect permission requirements. Subsidy eligibility must be confirmed separately."
             >
               <div className="grid grid-cols-2 gap-3">
                 <OptionCard
@@ -240,7 +226,7 @@ function Quote() {
                   onClick={() => pickAndAdvance(setOwns, "own")}
                   icon={<CheckCircle2 className="w-6 h-6" />}
                   label="Yes, I own it"
-                  desc="Full subsidy eligible"
+                  desc="Permission and eligibility still need review"
                 />
                 <OptionCard
                   selected={owns === "rent"}
@@ -253,8 +239,8 @@ function Quote() {
               {owns === "rent" && (
                 <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground bg-surface-cream border border-border rounded-xl p-3">
                   <MapPin className="w-4 h-4 text-primary shrink-0" />
-                  Rented properties can still go solar — we'll coordinate directly with your
-                  landlord during the free site survey.
+                  Rented properties can still go solar — ask your landlord about roof access and
+                  installation permission.
                 </div>
               )}
             </Question>
@@ -332,7 +318,7 @@ function Quote() {
           {step === contactIndex - 1 && (
             <Question
               q="Where is the property located?"
-              hint="We use this to check local sun-hours, net-metering rules and your discom's subsidy process."
+              hint="Your location helps frame the assessment and district-based vendor search. Local rules still need confirmation."
             >
               <form
                 onSubmit={(e) => {
@@ -352,13 +338,13 @@ function Quote() {
                   autoFocus
                   className="mt-2 w-full h-12 px-4 rounded-xl border border-input bg-background focus:ring-2 focus:ring-primary outline-none text-base"
                 />
-                <button
+                <Button
                   type="submit"
                   disabled={pincode.replace(/\D/g, "").length < 5}
                   className="mt-5 w-full inline-flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground font-semibold shadow-soft disabled:opacity-40"
                 >
                   Continue <ArrowRight className="w-4 h-4" />
-                </button>
+                </Button>
                 <p className="mt-3 text-xs text-muted-foreground text-center">
                   Your details stay private — used only to prepare your estimate.
                 </p>
@@ -369,7 +355,7 @@ function Quote() {
           {/* Contact */}
           {step === contactIndex && (
             <Question
-              q="Where should we send your detailed quote?"
+              q="Submit your requirement and explore it with SunBERQ AI."
               hint={
                 estimate
                   ? "Your instant estimate is ready — continue to SunBERQ AI to explore the system and storage options."
@@ -383,10 +369,20 @@ function Quote() {
                   </div>
                   <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
                     <Mini k="System" v={`${estimate.systemKw} kW`} />
-                    <Mini k="Subsidy" v={`₹${(estimate.subsidy / 1000).toFixed(0)}k`} />
-                    <Mini k="Payback" v={`${estimate.paybackYears} yrs`} />
+                    <Mini k="Subsidy estimate*" v={`₹${(estimate.subsidy / 1000).toFixed(0)}k`} />
+                    <Mini k="Payback*" v={`${estimate.paybackYears} yrs`} />
                   </div>
                 </div>
+              )}
+              <p className="mb-5 text-xs leading-relaxed text-muted-foreground">
+                * Initial illustration only: ₹8/kWh tariff, 4.5 peak sun-hours, 90% bill offset, and
+                an assumed cost per kW. Battery cost is not included. No site, tariff, subsidy,
+                roof, or load validation has been performed.
+              </p>
+              {submitError && (
+                <p role="alert" className="mb-4 text-sm text-destructive">
+                  {submitError}
+                </p>
               )}
               <form onSubmit={submitContact} className="grid sm:grid-cols-2 gap-4 mt-2">
                 <div>
@@ -427,14 +423,17 @@ function Quote() {
                     className="mt-1.5 w-full h-11 px-3 rounded-xl border border-input bg-background focus:ring-2 focus:ring-primary outline-none"
                   />
                 </div>
-                <button
+                <Button
                   type="submit"
+                  disabled={submitting}
                   className="sm:col-span-2 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground font-semibold shadow-soft hover:-translate-y-0.5 transition-transform"
                 >
-                  Continue to SunBERQ AI <ArrowRight className="w-4 h-4" />
-                </button>
+                  {submitting ? "Submitting…" : "Continue to SunBERQ AI"}{" "}
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
                 <p className="sm:col-span-2 text-xs text-muted-foreground text-center">
-                  By continuing you agree to be contacted about your quote. No spam, ever.
+                  By continuing, you agree that SunBERQ may store this enquiry and contact you about
+                  your requirement. Your contact details are not sent to the AI.
                 </p>
               </form>
             </Question>
@@ -489,7 +488,7 @@ function OptionCard({
   compact?: boolean;
 }) {
   return (
-    <button
+    <Button
       type="button"
       onClick={onClick}
       className={`text-left rounded-2xl border-2 p-4 sm:p-5 transition-all duration-150 ${
@@ -512,7 +511,7 @@ function OptionCard({
         </div>
         {desc && <div className="mt-0.5 text-sm text-muted-foreground">{desc}</div>}
       </div>
-    </button>
+    </Button>
   );
 }
 

@@ -12,10 +12,11 @@ export function MarketplaceCTA({
     <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[2rem] bg-graphite px-6 py-10 text-graphite-foreground sm:px-12 sm:py-14">
-          <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" aria-hidden="true" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sunlight">Your solar journey</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sunlight">
+                Your solar journey
+              </p>
               <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
               <p className="mt-4 leading-relaxed text-graphite-foreground/75">{description}</p>
             </div>
@@ -34,7 +35,10 @@ export function MarketplaceCTA({
               </Link>
             </div>
           </div>
-          <a href="tel:+919719358578" className="relative mt-8 inline-flex items-center gap-2 text-sm font-medium text-graphite-foreground/80 hover:text-sunlight">
+          <a
+            href="tel:+919719358578"
+            className="relative mt-8 inline-flex items-center gap-2 text-sm font-medium text-graphite-foreground/80 hover:text-sunlight"
+          >
             <Phone className="h-4 w-4" /> Prefer to talk? +91 97193 58578
           </a>
         </div>

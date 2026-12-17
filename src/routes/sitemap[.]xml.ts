@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+const BASE_URL = "https://sunberq-solar-ignition.lovable.app";
 
 const entries = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
@@ -10,6 +10,7 @@ const entries = [
   { path: "/blog", changefreq: "weekly", priority: "0.7" },
   { path: "/dealers", changefreq: "monthly", priority: "0.7" },
   { path: "/contact", changefreq: "monthly", priority: "0.7" },
+  ...["/sunberq-ai", "/sunberq-ai/chat", "/vendors", "/residential-solar", "/commercial-solar", "/industrial-solar", "/how-it-works"].map((path) => ({ path, changefreq: "monthly", priority: "0.9" })),
   { path: "/quote", changefreq: "monthly", priority: "0.8" },
 ];
 

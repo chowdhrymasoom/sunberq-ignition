@@ -65,8 +65,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SunBERQ — Smarter Solar Energy for India" },
-      { name: "description", content: "Premium solar panels, intelligent inverters and advanced battery storage engineered in India. Residential, commercial and industrial solar solutions." },
+      { title: "SunBERQ — India’s Solar Marketplace" },
+      { name: "description", content: "Independent solar advice and vendor discovery for residential, commercial and industrial customers across India." },
       { name: "theme-color", content: "#ff7a00" },
       { property: "og:site_name", content: "SunBERQ" },
       { property: "og:type", content: "website" },

@@ -24,18 +24,18 @@ import { quoteContextSchema, type QuoteContext } from "@/lib/sunberq-ai-context"
 
 const PHONE = "+91 97193 58578";
 const PHONE_HREF = "tel:+919719358578";
-const VENDOR_DIRECTORY = "https://vendors.sunberq.com";
+const VENDOR_DIRECTORY = "/vendors";
 
 export const Route = createFileRoute("/sunberq-ai/chat")({
   head: () => ({
     meta: [
-      { title: "SunBERQ AI — Your Solar Advisor" },
+      { title: "SunBERQ AI Conversation — Your Solar Advisor" },
       {
         name: "description",
         content:
-          "Explore a solar system recommendation based on your SunBERQ estimate and get answers about panels, inverters, storage, and approved vendors.",
+          "Explore a solar system recommendation based on your SunBERQ estimate and get answers about panels, inverters, storage, and solar vendors.",
       },
-      { property: "og:title", content: "SunBERQ AI — Your Solar Advisor" },
+      { property: "og:title", content: "SunBERQ AI Conversation — Your Solar Advisor" },
       {
         property: "og:description",
         content: "Talk through your SunBERQ solar estimate with a product-focused solar advisor.",
@@ -51,7 +51,7 @@ const suggestions = [
   {
     icon: Sun,
     label: "Review my recommended system",
-    prompt: "Explain the system size in my estimate and which SunBERQ panels fit it.",
+    prompt: "Explain the system size in my estimate and what configuration fits it.",
   },
   {
     icon: BatteryCharging,
@@ -61,7 +61,7 @@ const suggestions = [
   {
     icon: MapPin,
     label: "Help me find a vendor",
-    prompt: "Help me find an approved SunBERQ vendor near my property.",
+    prompt: "Help me find an solar vendor near my property.",
   },
 ];
 
@@ -145,8 +145,8 @@ function SunberqAI() {
               href={VENDOR_DIRECTORY}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Approved vendors"
-              title="Open approved vendor directory"
+              aria-label="Find solar vendors"
+              title="Open vendor discovery"
             >
               <MapPin aria-hidden="true" />
             </a>
@@ -154,7 +154,7 @@ function SunberqAI() {
           <Button asChild size="sm" variant="outline" className="hidden shrink-0 sm:inline-flex">
             <a href={VENDOR_DIRECTORY} target="_blank" rel="noopener noreferrer">
               <MapPin aria-hidden="true" />
-              Approved vendors
+              Find solar vendors
               <ArrowUpRight aria-hidden="true" />
             </a>
           </Button>
@@ -171,19 +171,24 @@ function SunberqAI() {
                 </p>
               </div>
               <Button asChild size="sm" variant="ghost">
-                <Link to="/quote">Edit estimate</Link>
+                <Link to="/quote" state={{ quoteContext }}>
+                  Edit estimate
+                </Link>
               </Button>
             </div>
             {estimate ? (
               <div className="mt-2 grid grid-cols-2 gap-x-3 border-t border-border pt-1.5 sm:grid-cols-4 sm:divide-x sm:divide-border sm:border-t-0 sm:pt-0">
                 <EstimateMetric label="Recommended system" value={`${estimate.systemKw} kW`} />
-                <EstimateMetric label="Net investment*" value={formatRupees(estimate.net)} />
+                <EstimateMetric
+                  label="Illustrative investment*"
+                  value={formatRupees(estimate.net)}
+                />
                 <EstimateMetric
                   label="Monthly savings*"
                   value={formatRupees(estimate.monthlySavings)}
                 />
                 <EstimateMetric
-                  label="Battery"
+                  label="Illustrative battery*"
                   value={estimate.batteryKwh ? `${estimate.batteryKwh} kWh` : "Grid-tied"}
                 />
               </div>
@@ -337,7 +342,7 @@ function SunberqAI() {
         <div className="mx-auto mt-4 flex max-w-4xl flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <MessageCircle className="h-4 w-4 text-primary" aria-hidden="true" />
-            Product guidance based on SunBERQ’s published range
+            Independent guidance for your solar requirement
           </span>
           <Button asChild size="sm" variant="link" className="h-auto px-0 py-1">
             <a href="mailto:contact@sunberq.com">Email contact@sunberq.com</a>

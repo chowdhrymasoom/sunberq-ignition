@@ -49,8 +49,7 @@ export function buildEstimate(
 ): SolarEstimate | null {
   if (!Number.isFinite(billRupees) || billRupees < 500) return null;
 
-  const { tariffPerKwh, peakSunHours, billOffsetFraction, co2KgPerKwh } =
-    ESTIMATE_ASSUMPTIONS;
+  const { tariffPerKwh, peakSunHours, billOffsetFraction, co2KgPerKwh } = ESTIMATE_ASSUMPTIONS;
   const monthlyKwh = billRupees / tariffPerKwh;
   const dailyKwh = monthlyKwh / 30;
   const systemKw = Math.max(1, Math.round((dailyKwh / peakSunHours) * 2) / 2);

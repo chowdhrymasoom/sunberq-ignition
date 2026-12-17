@@ -12,10 +12,16 @@ export const Route = createFileRoute("/api/enquiries")({
         if (origin) {
           try {
             if (new URL(origin).origin !== new URL(request.url).origin) {
-              return Response.json({ error: "This request is not allowed." }, { status: 403, headers });
+              return Response.json(
+                { error: "This request is not allowed." },
+                { status: 403, headers },
+              );
             }
           } catch {
-            return Response.json({ error: "This request is not allowed." }, { status: 403, headers });
+            return Response.json(
+              { error: "This request is not allowed." },
+              { status: 403, headers },
+            );
           }
         }
 

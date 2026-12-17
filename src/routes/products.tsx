@@ -1,111 +1,101 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/Reveal";
+import { Battery, Sun, Zap } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { CheckCircle2, Sun, Zap, Battery } from "lucide-react";
-import panelImg from "@/assets/product-panel.jpg";
-import inverterImg from "@/assets/product-inverter.jpg";
-import batteryImg from "@/assets/product-battery.jpg";
+import { MarketplaceCTA } from "@/components/MarketplaceCTA";
+import panelImage from "@/assets/product-panel.jpg";
+import inverterImage from "@/assets/product-inverter.jpg";
+import batteryImage from "@/assets/product-battery.jpg";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
-      { title: "Products — Solar Panels, Inverters & Batteries | SunBERQ" },
-      { name: "description", content: "Explore SunBERQ solar panels, smart inverters and lithium battery storage. Engineered in India, built for performance." },
-      { property: "og:title", content: "SunBERQ Products" },
-      { property: "og:description", content: "Premium panels, inverters and batteries." },
-      { property: "og:url", content: "/products" },
-      { property: "og:image", content: panelImg },
+      { title: "Solar Components Explained — Panels, Inverters & Storage | SunBERQ" },
+      {
+        name: "description",
+        content:
+          "Understand the solar components to discuss in vendor proposals: panels, inverters, and battery storage. Independent guidance from SunBERQ.",
+      },
+      { property: "og:title", content: "Solar Components Explained | SunBERQ" },
+      {
+        property: "og:description",
+        content:
+          "Learn what to compare in solar panel, inverter, and battery proposals without a manufacturer-first sales pitch.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/products" }],
   }),
-  component: Products,
+  component: ComponentsPage,
 });
-
-const catalog = [
-  {
-    icon: Sun, name: "Solar PV Modules", img: panelImg,
-    intro: "High-efficiency Mono PERC, N-Type TOPCon and bifacial modules engineered for Commercial & Industrial applications — reliable across rooftops, factories, warehouses and ground-mount plants in high heat, dust and low-light conditions.",
-    specs: [
-      ["Power Range", "500 Wp – 650 Wp"],
-      ["Efficiency", "Up to ~23%+"],
-      ["System Voltage", "1500 V DC"],
-      ["Cell Type", "Mono Crystalline Half-Cut"],
-      ["Operating Temp", "−40°C to +85°C"],
-      ["Build", "Tempered low-iron glass · IP68 junction box"],
-    ],
-  },
-  {
-    icon: Zap, name: "Solar Inverters", img: inverterImg,
-    intro: "On-grid, hybrid and off-grid inverters with advanced MPPT, DSP-based control and high-frequency design for stable grid synchronisation and clean power output.",
-    specs: [
-      ["Type", "On-Grid · Hybrid · Off-Grid"],
-      ["MPPT Efficiency", ">99%"],
-      ["Max Efficiency", "Up to 97–98%"],
-      ["DC Input", "~100 V – 1000 V"],
-      ["Output", "Single / Three Phase · PF ≥0.99"],
-      ["Monitoring", "Wi-Fi · RS485 · GSM"],
-    ],
-  },
-  {
-    icon: Battery, name: "Lithium & Sodium Battery Storage", img: batteryImg,
-    intro: "LiFePO4 (LFP) battery systems with long cycle life and high thermal safety, plus future-ready Sodium-Ion technology — designed for seamless integration with hybrid inverters.",
-    specs: [
-      ["Chemistry", "LiFePO₄ · Sodium-Ion (next-gen)"],
-      ["Cycle Life", "~6,000 cycles"],
-      ["Design", "Modular & scalable"],
-      ["Safety", "High thermal stability · BMS protection"],
-      ["Integration", "Hybrid inverter compatible"],
-      ["Use", "Residential · Commercial · Industrial"],
-    ],
-  },
-];
-
-function Products() {
+function ComponentsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Products"
-        title={<>One stack. <span className="text-gradient-solar">Total solar.</span></>}
-        description="Panels, inverters and batteries designed to work together — for maximum yield, smart control and decades of reliability."
+        eyebrow="Solar education"
+        title="Understand the system before choosing the components."
+        description="SunBERQ does not push a particular panel or inverter. Use these starting points to ask better questions and compare complete vendor proposals."
       />
-      <section className="pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-          {catalog.map((p, i) => (
-            <Reveal key={p.name}>
-              <article className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-center ${i % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}>
-                <div className="relative">
-                  <div className="absolute -inset-6 bg-gradient-solar opacity-10 blur-3xl rounded-full" />
-                  <img src={p.img} alt={p.name} loading="lazy" className="relative rounded-3xl shadow-elevated w-full aspect-square object-cover" />
-                </div>
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-solar text-white inline-flex items-center justify-center shadow-glow">
-                    <p.icon className="w-5 h-5" />
-                  </div>
-                  <h2 className="mt-5 text-3xl sm:text-4xl font-bold">{p.name}</h2>
-                  <p className="mt-4 text-muted-foreground leading-relaxed">{p.intro}</p>
-                  <div className="mt-6 rounded-2xl border border-border/60 overflow-hidden">
-                    <table className="w-full text-sm">
-                      <tbody>
-                        {p.specs.map(([k, v], j) => (
-                          <tr key={k} className={j % 2 ? "bg-surface" : ""}>
-                            <th className="text-left font-medium text-muted-foreground px-4 py-3 w-1/3">{k}</th>
-                            <td className="px-4 py-3 font-semibold">{v}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <ul className="mt-5 grid sm:grid-cols-2 gap-2">
-                    {["BIS / IEC certified", "Pan-India delivery", "On-site engineering support", "Long-term spares"].map((t) => (
-                      <li key={t} className="flex gap-2 text-sm"><CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </Reveal>
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
+          {[
+            {
+              icon: Sun,
+              title: "Solar panels",
+              image: panelImage,
+              text: "Panels convert sunlight into electricity. The right choice depends on site constraints, proposed generation, system design, and the complete commercial offer.",
+              questions: [
+                "What module technology and model are proposed?",
+                "What generation assumptions and shading losses were used?",
+                "What documentation supports the quoted specifications and warranties?",
+              ],
+            },
+            {
+              icon: Zap,
+              title: "Solar inverters",
+              image: inverterImage,
+              text: "The inverter configuration should fit your grid connection, electrical infrastructure, monitoring needs, and whether batteries are part of the system.",
+              questions: [
+                "Is the system on-grid, hybrid, or off-grid, and why?",
+                "Does the inverter match the site’s electrical requirements?",
+                "What protection, monitoring, service, and warranty terms are included?",
+              ],
+            },
+            {
+              icon: Battery,
+              title: "Battery storage",
+              image: batteryImage,
+              text: "Storage is not necessary for every solar project. Assess the loads, backup duration, outage pattern, safety needs, and total cost before adding batteries.",
+              questions: [
+                "Which loads and backup duration are being designed for?",
+                "What usable capacity and operating assumptions apply?",
+                "What safety, replacement, maintenance, and warranty terms are documented?",
+              ],
+            },
+          ].map((item) => (
+            <article key={item.title} className="grid items-center gap-8 lg:grid-cols-2">
+              <img
+                src={item.image}
+                alt={`${item.title} illustration`}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-lg object-cover"
+              />
+              <div>
+                <item.icon className="h-7 w-7 text-primary" />
+                <h2 className="mt-4 text-3xl font-bold">{item.title}</h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">{item.text}</p>
+                <ul className="mt-6 space-y-3">
+                  {item.questions.map((question) => (
+                    <li key={question} className="border-l-2 border-primary pl-4 text-sm">
+                      {question}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </section>
+      <MarketplaceCTA />
     </>
   );
 }

@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 
 export function FloatingCTA() {
   const { pathname } = useLocation();
-  if (pathname === "/sunberq-ai") return null;
+  if (pathname === "/sunberq-ai/chat") return null;
 
   return (
     <a

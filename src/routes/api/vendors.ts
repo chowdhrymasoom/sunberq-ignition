@@ -5,7 +5,12 @@ const DIRECTORY_URL = "https://vendors.sunberq.com/api/vendors";
 const MAX_REQUEST_SIZE = 4096;
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const requestSchema = z.object({
-  district: z.string().trim().min(2).max(80).regex(/^[\p{L}\p{N} .'-]+$/u),
+  district: z
+    .string()
+    .trim()
+    .min(2)
+    .max(80)
+    .regex(/^[\p{L}\p{N} .'-]+$/u),
 });
 const vendorSchema = z
   .object({
@@ -44,7 +49,10 @@ export const Route = createFileRoute("/api/vendors")({
         try {
           const raw = await request.text();
           if (raw.length > MAX_REQUEST_SIZE) {
-            return Response.json({ error: "Enter a shorter district name." }, { status: 413, headers });
+            return Response.json(
+              { error: "Enter a shorter district name." },
+              { status: 413, headers },
+            );
           }
           const parsed = requestSchema.safeParse(JSON.parse(raw));
           if (!parsed.success) {

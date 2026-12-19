@@ -26,7 +26,7 @@ const PHONE = "+91 97193 58578";
 const PHONE_HREF = "tel:+919719358578";
 const VENDOR_DIRECTORY = "/vendors";
 
-export const Route = createFileRoute("/sunberq-ai/chat")({
+export const Route = createFileRoute("/sunberq-ai_/chat")({
   head: () => ({
     meta: [
       { title: "SunBERQ AI Conversation — Your Solar Advisor" },
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/sunberq-ai/chat")({
       { property: "og:title", content: "SunBERQ AI Conversation — Your Solar Advisor" },
       {
         property: "og:description",
-        content: "Talk through your SunBERQ solar estimate with a product-focused solar advisor.",
+        content: "Talk through your SunBERQ solar estimate with a independent solar advisor.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -61,7 +61,7 @@ const suggestions = [
   {
     icon: MapPin,
     label: "Help me find a vendor",
-    prompt: "Help me find an solar vendor near my property.",
+    prompt: "Help me find a solar vendor near my property.",
   },
 ];
 

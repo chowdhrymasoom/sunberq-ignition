@@ -26,7 +26,7 @@ import { Route as VendorsRouteImport } from './routes/vendors'
 import { Route as ApiEnquiriesRouteImport } from './routes/api/enquiries'
 import { Route as ApiSunberqAiRouteImport } from './routes/api/sunberq-ai'
 import { Route as ApiVendorsRouteImport } from './routes/api/vendors'
-import { Route as SunberqAiChatRouteImport } from './routes/sunberq-ai.chat'
+import { Route as SunberqAiChatRouteImport } from './routes/sunberq-ai_.chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -114,9 +114,9 @@ const ApiVendorsRoute = ApiVendorsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const SunberqAiChatRoute = SunberqAiChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => SunberqAiRoute,
+  id: '/sunberq-ai_/chat',
+  path: '/sunberq-ai/chat',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -132,7 +132,7 @@ export interface FileRoutesByFullPath {
   '/quote': typeof QuoteRoute
   '/residential-solar': typeof ResidentialSolarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/sunberq-ai': typeof SunberqAiRouteWithChildren
+  '/sunberq-ai': typeof SunberqAiRoute
   '/vendors': typeof VendorsRoute
   '/api/enquiries': typeof ApiEnquiriesRoute
   '/api/sunberq-ai': typeof ApiSunberqAiRoute
@@ -152,7 +152,7 @@ export interface FileRoutesByTo {
   '/quote': typeof QuoteRoute
   '/residential-solar': typeof ResidentialSolarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/sunberq-ai': typeof SunberqAiRouteWithChildren
+  '/sunberq-ai': typeof SunberqAiRoute
   '/vendors': typeof VendorsRoute
   '/api/enquiries': typeof ApiEnquiriesRoute
   '/api/sunberq-ai': typeof ApiSunberqAiRoute
@@ -173,12 +173,12 @@ export interface FileRoutesById {
   '/quote': typeof QuoteRoute
   '/residential-solar': typeof ResidentialSolarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/sunberq-ai': typeof SunberqAiRouteWithChildren
+  '/sunberq-ai': typeof SunberqAiRoute
   '/vendors': typeof VendorsRoute
   '/api/enquiries': typeof ApiEnquiriesRoute
   '/api/sunberq-ai': typeof ApiSunberqAiRoute
   '/api/vendors': typeof ApiVendorsRoute
-  '/sunberq-ai/chat': typeof SunberqAiChatRoute
+  '/sunberq-ai_/chat': typeof SunberqAiChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,7 +240,7 @@ export interface FileRouteTypes {
     | '/api/enquiries'
     | '/api/sunberq-ai'
     | '/api/vendors'
-    | '/sunberq-ai/chat'
+    | '/sunberq-ai_/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -256,11 +256,12 @@ export interface RootRouteChildren {
   QuoteRoute: typeof QuoteRoute
   ResidentialSolarRoute: typeof ResidentialSolarRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  SunberqAiRoute: typeof SunberqAiRouteWithChildren
+  SunberqAiRoute: typeof SunberqAiRoute
   VendorsRoute: typeof VendorsRoute
   ApiEnquiriesRoute: typeof ApiEnquiriesRoute
   ApiSunberqAiRoute: typeof ApiSunberqAiRoute
   ApiVendorsRoute: typeof ApiVendorsRoute
+  SunberqAiChatRoute: typeof SunberqAiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -384,27 +385,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiVendorsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sunberq-ai/chat': {
-      id: '/sunberq-ai/chat'
-      path: '/chat'
+    '/sunberq-ai_/chat': {
+      id: '/sunberq-ai_/chat'
+      path: '/sunberq-ai/chat'
       fullPath: '/sunberq-ai/chat'
       preLoaderRoute: typeof SunberqAiChatRouteImport
-      parentRoute: typeof SunberqAiRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface SunberqAiRouteChildren {
-  SunberqAiChatRoute: typeof SunberqAiChatRoute
-}
-
-const SunberqAiRouteChildren: SunberqAiRouteChildren = {
-  SunberqAiChatRoute: SunberqAiChatRoute,
-}
-
-const SunberqAiRouteWithChildren = SunberqAiRoute._addFileChildren(
-  SunberqAiRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -419,11 +408,12 @@ const rootRouteChildren: RootRouteChildren = {
   QuoteRoute: QuoteRoute,
   ResidentialSolarRoute: ResidentialSolarRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SunberqAiRoute: SunberqAiRouteWithChildren,
+  SunberqAiRoute: SunberqAiRoute,
   VendorsRoute: VendorsRoute,
   ApiEnquiriesRoute: ApiEnquiriesRoute,
   ApiSunberqAiRoute: ApiSunberqAiRoute,
   ApiVendorsRoute: ApiVendorsRoute,
+  SunberqAiChatRoute: SunberqAiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

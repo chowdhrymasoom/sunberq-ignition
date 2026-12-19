@@ -23,8 +23,13 @@ type Vendor = {
   approved_date: string | null;
 };
 
-export function VendorSearch() {
-  const [district, setDistrict] = useState("");
+export function VendorSearch({
+  district,
+  onDistrictChange,
+}: {
+  district: string;
+  onDistrictChange: (value: string) => void;
+}) {
   const [vendors, setVendors] = useState<Vendor[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -53,7 +58,7 @@ export function VendorSearch() {
       if (!response.ok || !Array.isArray(data.vendors))
         throw new Error(data.error || "Vendor search unavailable");
       setVendors(data.vendors);
-      setDistrict(data.district ?? cleanDistrict);
+      onDistrictChange(data.district ?? cleanDistrict);
       setStatus("success");
     } catch {
       setVendors([]);
@@ -80,7 +85,7 @@ export function VendorSearch() {
               <input
                 id="vendor-district"
                 value={district}
-                onChange={(event) => setDistrict(event.target.value)}
+                onChange={(event) => onDistrictChange(event.target.value)}
                 placeholder="Enter your district, e.g. Lucknow"
                 autoComplete="address-level2"
                 className="h-full min-w-0 flex-1 bg-transparent outline-none"
@@ -179,7 +184,7 @@ export function VendorSearch() {
                     {vendor.mobile_number && (
                       <a
                         href={`tel:${vendor.mobile_number.replace(/[^+\d]/g, "")}`}
-                        className="flex gap-2 font-medium hover:text-primary"
+                        className="flex min-w-0 gap-2 break-all font-medium hover:text-primary"
                       >
                         <Phone className="h-4 w-4 text-primary" />
                         {vendor.mobile_number}
@@ -188,7 +193,7 @@ export function VendorSearch() {
                     {vendor.email && (
                       <a
                         href={`mailto:${vendor.email}`}
-                        className="flex gap-2 font-medium hover:text-primary"
+                        className="flex min-w-0 gap-2 break-all font-medium hover:text-primary"
                       >
                         <Mail className="h-4 w-4 text-primary" />
                         {vendor.email}

@@ -9,6 +9,9 @@ export const Route = createFileRoute("/api/enquiries")({
     handlers: {
       POST: async ({ request }) => {
         const origin = request.headers.get("origin");
+        if (!origin) {
+          return Response.json({ error: "This request is not allowed." }, { status: 403, headers });
+        }
         if (origin) {
           try {
             if (new URL(origin).origin !== new URL(request.url).origin) {
@@ -31,7 +34,7 @@ export const Route = createFileRoute("/api/enquiries")({
             return Response.json({ error: "The enquiry is too large." }, { status: 413, headers });
           }
           const parsed = enquiryRequestSchema.safeParse(JSON.parse(raw));
-          if (!parsed.success || parsed.data.website !== undefined) {
+          if (!parsed.success) {
             return Response.json(
               { error: "Please check your contact and property details." },
               { status: 400, headers },

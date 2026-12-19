@@ -3,8 +3,10 @@ import { CheckCircle2, MapPinned, Network, ShieldCheck } from "lucide-react";
 import { MarketplaceCTA } from "@/components/MarketplaceCTA";
 import { PageHeader } from "@/components/PageHeader";
 import { VendorSearch } from "@/components/VendorSearch";
+import { z } from "zod";
 
 export const Route = createFileRoute("/vendors")({
+  validateSearch: z.object({ district: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "Find Solar Vendors Across India | SunBERQ" },
@@ -29,6 +31,8 @@ export const Route = createFileRoute("/vendors")({
 });
 
 function VendorsPage() {
+  const { district } = Route.useSearch();
+  const navigate = Route.useNavigate();
   return (
     <>
       <PageHeader
@@ -38,7 +42,16 @@ function VendorsPage() {
       />
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <VendorSearch />
+          <VendorSearch
+            district={district ?? ""}
+            onDistrictChange={(value) => {
+              void navigate({
+                search: { district: value || undefined },
+                replace: true,
+                resetScroll: false,
+              });
+            }}
+          />
         </div>
       </section>
       <section className="bg-surface py-16 sm:py-20">

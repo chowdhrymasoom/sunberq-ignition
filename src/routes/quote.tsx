@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/quote")({
       {
         name: "description",
         content:
-          "Answer a few quick questions and get an instant solar estimate — recommended system size, PM Surya Ghar subsidy, monthly savings and payback period. Free, no obligation.",
+          "Answer a few quick questions and get an instant solar estimate — illustrative system size, subsidy, savings and payback with stated assumptions. Free, no obligation.",
       },
       { property: "og:title", content: "Get Your Free Solar Estimate — SunBERQ" },
       {
@@ -75,12 +75,15 @@ const billRanges = [
   { label: "₹2,000 – ₹4,000", mid: 3000 },
   { label: "₹4,000 – ₹8,000", mid: 6000 },
   { label: "Over ₹8,000", mid: 12000 },
-  { label: "I'm not sure", mid: 2500 },
+  { label: "I'm not sure", mid: null },
 ];
 
 function Quote() {
   const navigate = useNavigate({ from: "/quote" });
+  const location = useLocation();
   const [step, setStep] = useState(0);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const [propertyType, setPropertyType] = useState<PropertyType | null>(null);
   const [owns, setOwns] = useState<string | null>(null);
   const [billMid, setBillMid] = useState<number | null>(null);
@@ -92,6 +95,16 @@ function Quote() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const advance = useRef<number | null>(null);
+  useEffect(() => {
+    const parsed = quoteContextSchema.safeParse(Reflect.get(location.state, "quoteContext"));
+    if (!parsed.success) return;
+    const saved = parsed.data;
+    setPropertyType(saved.propertyType);
+    setOwns(saved.owns);
+    setBillMid(saved.billRupees);
+    setPincode(saved.pincode);
+    setBackup(saved.backup ?? "No backup");
+  }, [location.state]);
 
   useEffect(
     () => () => {
@@ -163,7 +176,10 @@ function Quote() {
   const progress = Math.round(((step + 1) / flowLength) * 100);
 
   return (
-    <section className="min-h-screen pt-28 sm:pt-32 pb-20 bg-surface-cream/60">
+    <section
+      data-testid={hydrated ? "assessment-ready" : undefined}
+      className="min-h-screen pt-28 sm:pt-32 pb-20 bg-surface-cream/60"
+    >
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         {/* Header: logo + progress */}
         <div className="flex items-center justify-between gap-4">
@@ -185,6 +201,7 @@ function Quote() {
         <div className="mt-8 rounded-3xl bg-card border border-border shadow-soft p-6 sm:p-10">
           {step > 0 && (
             <Button
+              variant="ghost"
               type="button"
               onClick={goBack}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
@@ -303,7 +320,7 @@ function Quote() {
                 {billRanges.map((r) => (
                   <OptionCard
                     key={r.label}
-                    selected={billMid === r.mid}
+                    selected={billMid !== null && billMid === r.mid}
                     onClick={() => pickAndAdvance(setBillMid, r.mid)}
                     icon={<IndianRupee className="w-5 h-5" />}
                     label={r.label}
@@ -489,13 +506,14 @@ function OptionCard({
 }) {
   return (
     <Button
+      variant="outline"
       type="button"
       onClick={onClick}
-      className={`text-left rounded-2xl border-2 p-4 sm:p-5 transition-all duration-150 ${
+      className={`h-auto whitespace-normal items-start justify-start text-foreground text-left rounded-2xl border-2 p-4 sm:p-5 transition-all duration-150 ${
         selected
           ? "border-primary bg-primary/5 shadow-soft"
           : "border-border bg-background hover:border-primary/50 hover:shadow-soft"
-      } ${wide ? "flex items-center gap-4" : ""}`}
+      } ${wide ? "flex-row items-center gap-4" : "flex-col"}`}
     >
       {!wide && (
         <div

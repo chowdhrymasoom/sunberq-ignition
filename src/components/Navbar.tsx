@@ -66,6 +66,7 @@ export function Navbar() {
           </Link>
           <div className="group relative">
             <Button
+              variant="ghost"
               type="button"
               aria-haspopup="true"
               className="inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium text-foreground/75 group-hover:text-primary group-focus-within:text-primary"
@@ -117,6 +118,7 @@ export function Navbar() {
           </Link>
         </div>
         <Button
+          variant="ghost"
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}

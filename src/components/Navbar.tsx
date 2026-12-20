@@ -35,10 +35,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-background/90 backdrop-blur-xl transition-all ${scrolled ? "border-border/70 shadow-soft" : "border-transparent"}`}
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all ${open ? "h-dvh bg-background" : "bg-background/90 backdrop-blur-xl"} ${scrolled ? "border-border/70 shadow-soft" : "border-transparent"}`}
     >
       <nav
-        className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:h-28 sm:px-6 lg:px-8"
+        className="relative z-10 mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:h-28 sm:px-6 lg:px-8"
         aria-label="Main navigation"
       >
         <Link
@@ -129,7 +129,7 @@ export function Navbar() {
         </Button>
       </nav>
       <div
-        className={`fixed inset-0 overflow-y-auto bg-background transition-all xl:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-0 overflow-y-auto bg-background xl:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <div className="px-6 pb-10 pt-28">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">

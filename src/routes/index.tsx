@@ -114,7 +114,7 @@ const faqs = [
   },
   {
     q: "Are vendor listings invented or automatically verified?",
-    a: "No. Listings come from the existing SunBERQ directory. We do not substitute sample vendors or add verification labels that the source data does not support.",
+    a: "No. Listings come from the SunBERQ vendor database. Each district shows at most three vendors ranked by Google rating and then review count. We do not substitute sample vendors or add verification labels that the source data does not support.",
   },
   {
     q: "Can I compare vendor quotations?",

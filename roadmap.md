@@ -7,6 +7,7 @@
 - [x] Store validated customer enquiries securely without sending contact details to the AI model.
 - [x] Remove unsupported manufacturer, installation, rating, testimonial, certification, and warranty claims from legacy pages.
 - [x] Verify estimation rules, quote-to-AI enquiry flow, vendor failure handling, responsive layouts, metadata, and build health.
-- [ ] External blocker: vendors.sunberq.com currently returns no districts and its vendor endpoint returns HTTP 500; only its public API may be used, so real listings cannot be verified until that service is repaired.
+- [x] Replace the retired vendors.sunberq.com experience with an in-site page capped at three vendors per district, ranked by Google rating and then review count.
+- [ ] External blocker: live vendor records and their exact review fields cannot be verified until VENDOR_SUPABASE_PUBLISHABLE_KEY is added for the new external vendor source.
 
-Live Groq inference was deliberately not called; simulated AI streaming, non-persistence, eight rule tests, enquiry storage, route metadata, mobile navigation, and public API failure handling were verified. Customer accounts, vendor dashboards, ratings, and side-by-side quotation tools remain future scope.
+The new vendor ranking and interface are covered by simulated API responses. Live Groq inference was deliberately not called; simulated AI streaming, non-persistence, estimate rule tests, enquiry storage, route metadata, and mobile navigation were verified previously. Customer accounts, vendor dashboards, and side-by-side quotation tools remain future scope.

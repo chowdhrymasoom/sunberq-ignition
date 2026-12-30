@@ -143,7 +143,7 @@ export function VendorSearch({
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                  Top {vendors.length} in {resultDistrict}
+                  {vendors.some((vendor) => vendor.googleRating !== null) ? "Top" : "Showing"} {vendors.length} in {resultDistrict}
                 </p>
                 <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
                   {vendors.some((vendor) => vendor.googleRating !== null)
@@ -151,13 +151,14 @@ export function VendorSearch({
                     : "Solar vendors near you."}
                 </h2>
               </div>
-              <div className="hidden items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-medium text-muted-foreground sm:flex">
+              {vendors.some((vendor) => vendor.googleRating !== null) && <div className="hidden items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-medium text-muted-foreground sm:flex">
                 <Star className="h-4 w-4 fill-sunlight text-sunlight" /> Google ranked
-              </div>
+              </div>}
             </div>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Highest Google rating first, with review count used to break ties. Ratings and review
-              counts are shown only when supplied by the vendor database.
+              {vendors.some((vendor) => vendor.googleRating !== null)
+                ? "Highest Google rating first, with review count used to break ties. Ratings and review counts are shown only when supplied by the vendor database."
+                : "Google ratings are not available in the vendor source. These are real directory listings shown alphabetically, not a Google-reviewed top-three ranking."}
             </p>
 
             <div className="mt-7 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">

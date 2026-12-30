@@ -19,14 +19,12 @@ type VendorRow = Record<string, unknown>;
 
 const FIELD_NAMES = {
   firmName: ["firm_name", "vendor_name", "business_name", "name"],
-  rating: ["google_rating", "googleRating", "google_stars", "rating"],
+  rating: ["google_rating", "googleRating", "google_stars"],
   reviewCount: [
     "google_review_count",
     "google_reviews_count",
     "google_reviews",
     "googleReviews",
-    "review_count",
-    "reviews_count",
   ],
 } as const;
 
@@ -178,6 +176,7 @@ export const Route = createFileRoute("/api/vendors")({
             ratingField ? `${ratingField}.desc.nullslast` : null,
             reviewField ? `${reviewField}.desc.nullslast` : null,
             firmNameField ? `${firmNameField}.asc` : null,
+            "id.asc",
           ]
             .filter((value): value is string => value !== null)
             .join(",");

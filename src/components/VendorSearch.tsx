@@ -99,12 +99,12 @@ export function VendorSearch({
             className="mt-auto inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-primary px-7 font-semibold text-primary-foreground shadow-soft disabled:opacity-60"
           >
             <Search className="h-4 w-4" />
-            {status === "loading" ? "Finding top vendors…" : "Find top 3 vendors"}
+            {status === "loading" ? "Finding vendors…" : "Find up to 3 vendors"}
           </Button>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-          We show a maximum of three vendors per district, ranked by Google rating and then by
-          review count.
+          We show a maximum of three real vendors per district. Without Google review data, listings
+          are alphabetical and are not review-ranked.
         </p>
       </form>
 
@@ -143,7 +143,8 @@ export function VendorSearch({
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                  {vendors.some((vendor) => vendor.googleRating !== null) ? "Top" : "Showing"} {vendors.length} in {resultDistrict}
+                  {vendors.some((vendor) => vendor.googleRating !== null) ? "Top" : "Showing"}{" "}
+                  {vendors.length} in {resultDistrict}
                 </p>
                 <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
                   {vendors.some((vendor) => vendor.googleRating !== null)
@@ -151,9 +152,11 @@ export function VendorSearch({
                     : "Solar vendors near you."}
                 </h2>
               </div>
-              {vendors.some((vendor) => vendor.googleRating !== null) && <div className="hidden items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-medium text-muted-foreground sm:flex">
-                <Star className="h-4 w-4 fill-sunlight text-sunlight" /> Google ranked
-              </div>}
+              {vendors.some((vendor) => vendor.googleRating !== null) && (
+                <div className="hidden items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-medium text-muted-foreground sm:flex">
+                  <Star className="h-4 w-4 fill-sunlight text-sunlight" /> Google ranked
+                </div>
+              )}
             </div>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               {vendors.some((vendor) => vendor.googleRating !== null)

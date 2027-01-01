@@ -9,6 +9,8 @@
 - [x] Verify estimation rules, quote-to-AI enquiry flow, vendor failure handling, responsive layouts, metadata, and build health.
 - [x] Replace the retired vendors.sunberq.com experience with an in-site page capped at three vendors per district, ranked by Google rating and then review count.
 - [x] Connect the corrected external vendor key and verify real Aligarh records.
-- [ ] Google-review ranking awaits a separate ratings source: the live solar_vendors table contains no Google rating or review-count fields. Unrated listings are explicitly shown alphabetically, not described as Google-ranked.
+- [x] Confirm the no-review-data approach: show up to three real vendors alphabetically and clearly state that they are not Google-ranked.
+
+Future option: add Google-review ranking only after an actual ratings source is provided.
 
 The new vendor ranking and interface are covered by simulated API responses. Live Groq inference was deliberately not called; simulated AI streaming, non-persistence, estimate rule tests, enquiry storage, route metadata, and mobile navigation were verified previously. Customer accounts, vendor dashboards, and side-by-side quotation tools remain future scope.

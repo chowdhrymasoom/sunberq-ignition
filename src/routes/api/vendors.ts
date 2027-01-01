@@ -20,12 +20,7 @@ type VendorRow = Record<string, unknown>;
 const FIELD_NAMES = {
   firmName: ["firm_name", "vendor_name", "business_name", "name"],
   rating: ["google_rating", "googleRating", "google_stars"],
-  reviewCount: [
-    "google_review_count",
-    "google_reviews_count",
-    "google_reviews",
-    "googleReviews",
-  ],
+  reviewCount: ["google_review_count", "google_reviews_count", "google_reviews", "googleReviews"],
 } as const;
 
 function sameOrigin(request: Request) {

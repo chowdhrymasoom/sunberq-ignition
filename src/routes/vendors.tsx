@@ -9,17 +9,16 @@ export const Route = createFileRoute("/vendors")({
   validateSearch: z.object({ district: z.string().optional() }),
   head: () => ({
     meta: [
-      { title: "Top Solar Vendors by District | SunBERQ" },
+      { title: "Find Solar Vendors by District | SunBERQ" },
       {
         name: "description",
         content:
-          "Find up to three solar vendors in your district, ranked by Google rating and review count, with direct contact details from SunBERQ’s vendor database.",
+          "Find up to three real solar vendors in your district with direct contact details. Listings are alphabetical; Google review ratings are not available yet.",
       },
-      { property: "og:title", content: "Top Solar Vendors by District | SunBERQ" },
+      { property: "og:title", content: "Find Solar Vendors by District | SunBERQ" },
       {
         property: "og:description",
-        content:
-          "Discover the top three solar vendors in your district by Google rating and review count.",
+        content: "Discover up to three real solar vendors in your district, listed alphabetically.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/vendors" },
@@ -36,9 +35,9 @@ function VendorsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Top 3 per district"
+        eyebrow="Up to 3 per district"
         title="Find solar expertise where you need it."
-        description="Search the SunBERQ vendor database by district. We rank the highest Google-rated vendors first and show no more than three, so you can start with a focused shortlist."
+        description="Search the SunBERQ vendor database by district. See up to three real vendors, listed alphabetically. Google review data is not available yet, so these are not review-ranked recommendations."
       />
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -65,8 +64,8 @@ function VendorsPage() {
               },
               {
                 icon: Star,
-                title: "Google review ranking",
-                text: "Higher Google ratings come first. When ratings match, the vendor with more Google reviews ranks higher.",
+                title: "Transparent listings",
+                text: "Google ratings are not available yet. Vendors are listed alphabetically, with no invented reviews or rankings.",
               },
               {
                 icon: MapPinned,

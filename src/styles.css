@@ -51,11 +51,21 @@
   --color-sunlight-foreground: var(--sunlight-foreground);
   --color-surface: var(--surface);
   --color-surface-cream: var(--surface-cream);
+  --color-ai: var(--ai);
+  --color-ai-foreground: var(--ai-foreground);
+  --color-ai-surface: var(--ai-surface);
+  --color-ai-border: var(--ai-border);
+  --color-ai-glow: var(--ai-glow);
 }
-
 
 :root {
   --radius: 1rem;
+  --ai: oklch(0.46 0.22 300);
+  --ai-foreground: oklch(0.99 0.003 300);
+  --ai-surface: oklch(0.965 0.025 300);
+  --ai-border: oklch(0.85 0.08 300);
+  --ai-glow: oklch(0.81 0.12 300);
+  --gradient-ai: linear-gradient(125deg, oklch(0.38 0.12 295), oklch(0.25 0.08 305));
 
   --background: oklch(0.995 0.004 80);
   --foreground: oklch(0.19 0.012 60);
@@ -96,36 +106,66 @@
 
   /* Gradients & effects */
   --gradient-solar: linear-gradient(135deg, #ff7a1f 0%, #f4a02a 60%, #f4c542 100%);
-  --gradient-sun: radial-gradient(circle at 70% 30%, rgba(255, 158, 60, 0.18), rgba(244, 197, 66, 0.06) 40%, transparent 70%);
+  --gradient-sun: radial-gradient(
+    circle at 70% 30%,
+    rgba(255, 158, 60, 0.18),
+    rgba(244, 197, 66, 0.06) 40%,
+    transparent 70%
+  );
   --gradient-graphite: linear-gradient(180deg, #2c2c2c 0%, #1a1a1a 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(242, 107, 31, 0.10), rgba(244, 197, 66, 0.05));
+  --gradient-glow: linear-gradient(135deg, rgba(242, 107, 31, 0.1), rgba(244, 197, 66, 0.05));
 
   --shadow-soft: 0 2px 12px -4px rgba(44, 44, 44, 0.06), 0 1px 3px -1px rgba(44, 44, 44, 0.04);
-  --shadow-elevated: 0 18px 40px -20px rgba(44, 44, 44, 0.18), 0 6px 14px -8px rgba(44, 44, 44, 0.08);
+  --shadow-elevated:
+    0 18px 40px -20px rgba(44, 44, 44, 0.18), 0 6px 14px -8px rgba(44, 44, 44, 0.08);
   --shadow-glow: 0 12px 30px -12px rgba(242, 107, 31, 0.35);
 }
 
-
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
 }
 
 @layer utilities {
-  .bg-gradient-solar { background-image: var(--gradient-solar); }
-  .bg-gradient-graphite { background-image: var(--gradient-graphite); }
-  .bg-gradient-glow { background-image: var(--gradient-glow); }
-  .bg-sun-glow { background-image: var(--gradient-sun); }
-  .shadow-soft { box-shadow: var(--shadow-soft); }
-  .shadow-elevated { box-shadow: var(--shadow-elevated); }
-  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .bg-gradient-solar {
+    background-image: var(--gradient-solar);
+  }
+  .bg-gradient-graphite {
+    background-image: var(--gradient-graphite);
+  }
+  .bg-gradient-glow {
+    background-image: var(--gradient-glow);
+  }
+  .bg-sun-glow {
+    background-image: var(--gradient-sun);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
   .text-gradient-solar {
     background-image: var(--gradient-solar);
     -webkit-background-clip: text;
@@ -146,26 +186,99 @@
   }
 }
 
+.ai-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--ai);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.ai-brand-tag {
+  padding: 0.1em 0.32em;
+  border-radius: 0.3em;
+  background: var(--ai);
+  color: var(--ai-foreground);
+  font-size: 0.78em;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.ai-brand-sparkles {
+  width: 0.95em;
+  height: 0.95em;
+  flex-shrink: 0;
+}
+.ai-on-dark .ai-brand {
+  color: var(--ai-glow);
+}
+.ai-on-dark .ai-brand-tag {
+  background: var(--ai-glow);
+  color: var(--graphite);
+}
+.ai-on-solid .ai-brand {
+  color: inherit;
+}
+.ai-on-solid .ai-brand-tag {
+  background: var(--ai-foreground);
+  color: var(--ai);
+}
+.ai-feature {
+  background: var(--gradient-ai);
+}
+.ai-callout {
+  box-shadow: 0 12px 35px -16px color-mix(in oklch, var(--ai) 35%, transparent);
+}
+
 @keyframes sun-pulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.08); }
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 @keyframes energy-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 @keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
-.animate-sun-pulse { animation: sun-pulse 6s ease-in-out infinite; }
-.animate-float-y { animation: float-y 5s ease-in-out infinite; }
+.animate-sun-pulse {
+  animation: sun-pulse 6s ease-in-out infinite;
+}
+.animate-float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
 .animate-energy-flow {
   background-size: 200% 100%;
   animation: energy-flow 3s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AIText } from "./AIBrand";
 
 export function PageHeader({
   eyebrow,
@@ -18,7 +19,7 @@ export function PageHeader({
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-primary" />
             <span className="text-xs font-semibold tracking-[0.18em] uppercase text-primary">
-              {eyebrow}
+              <AIText text={eyebrow} />
             </span>
           </div>
         )}
@@ -27,7 +28,7 @@ export function PageHeader({
         </h1>
         {description && (
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            {description}
+            <AIText text={description} />
           </p>
         )}
         {children && <div className="mt-8">{children}</div>}

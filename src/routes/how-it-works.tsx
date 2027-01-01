@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { AIText } from "@/components/AIBrand";
 import { MarketplaceCTA } from "@/components/MarketplaceCTA";
 import { PageHeader } from "@/components/PageHeader";
 
@@ -81,7 +82,9 @@ function HowItWorks() {
                 </span>
                 <div>
                   <h2 className="text-xl font-bold sm:text-2xl">{title}</h2>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{description}</p>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">
+                    <AIText text={description} />
+                  </p>
                 </div>
               </li>
             ))}

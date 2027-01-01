@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, Mail, MessageCircle, Phone } from "lucide-react";
+import { AIBrand } from "@/components/AIBrand";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 
@@ -75,7 +76,7 @@ function Contact() {
               <h3 className="mt-8 text-xl font-bold">Ready to share your requirement?</h3>
               <p className="mt-3 text-muted-foreground">
                 Use our guided assessment to submit your enquiry and explore your options with
-                SunBERQ AI.
+                <AIBrand />.
               </p>
               <Button asChild className="mt-5">
                 <Link to="/quote">Start my solar assessment</Link>

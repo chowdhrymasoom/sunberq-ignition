@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Building2, Mail, Phone } from "lucide-react";
 import { Logo } from "./Logo";
+import { AIBrand } from "./AIBrand";
 
 export function Footer() {
   return (
@@ -52,8 +53,11 @@ export function Footer() {
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-foreground/80">
               <li>
-                <Link to="/sunberq-ai" className="hover:text-primary">
-                  SunBERQ AI
+                <Link
+                  to="/sunberq-ai"
+                  className="inline-flex rounded-full border border-ai-border bg-ai-surface px-3 py-2 hover:border-ai"
+                >
+                  <AIBrand />
                 </Link>
               </li>
               <li>

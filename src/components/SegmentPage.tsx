@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ClipboardCheck, MessageSquareText } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { AIBrand } from "./AIBrand";
 import { MarketplaceCTA } from "@/components/MarketplaceCTA";
 import { PageHeader } from "@/components/PageHeader";
 
@@ -112,7 +113,9 @@ export function SegmentPage({ content }: { content: SegmentContent }) {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
           <div>
             <MessageSquareText className="h-8 w-8 text-primary" />
-            <h2 className="mt-4 text-3xl font-bold">What SunBERQ AI will ask</h2>
+            <h2 className="mt-4 text-3xl font-bold">
+              What <AIBrand /> will ask
+            </h2>
             <p className="mt-3 text-muted-foreground">
               One step at a time, with room for natural-language answers in the advisor.
             </p>

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
+import { AIBrand } from "./AIBrand";
 
 const solutionLinks = [
   {
@@ -52,10 +53,10 @@ export function Navbar() {
         <div className="hidden items-center gap-1 xl:flex">
           <Link
             to="/sunberq-ai"
-            className="rounded-full px-3 py-2 text-sm font-medium text-foreground/75 hover:text-primary"
-            activeProps={{ className: "rounded-full px-3 py-2 text-sm font-semibold text-primary" }}
+            className="ai-callout rounded-full border border-ai-border bg-ai-surface px-3 py-2 text-sm font-semibold transition hover:border-ai focus-visible:outline-2 focus-visible:outline-ai"
+            activeProps={{ className: "ring-2 ring-ai/25" }}
           >
-            SunBERQ AI
+            <AIBrand />
           </Link>
           <Link
             to="/vendors"
@@ -139,9 +140,9 @@ export function Navbar() {
             <Link
               to="/sunberq-ai"
               onClick={() => setOpen(false)}
-              className="border-b border-border py-4 font-display text-2xl font-semibold"
+              className="ai-callout mb-2 rounded-2xl border border-ai-border bg-ai-surface px-4 py-4 font-display text-2xl font-semibold"
             >
-              SunBERQ AI
+              <AIBrand />
             </Link>
             <Link
               to="/vendors"

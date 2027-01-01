@@ -16,7 +16,7 @@ export function Logo({
   const sizeClass = {
     sm: "h-9",
     md: "h-12 sm:h-14",
-    lg: "h-16 sm:h-20",
+    lg: "h-20 sm:h-24",
     xl: "h-24 sm:h-28 lg:h-32",
   }[size];
   return (

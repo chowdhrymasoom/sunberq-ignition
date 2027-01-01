@@ -15,6 +15,7 @@ import {
   MapPin,
   User,
 } from "lucide-react";
+import { AIText } from "@/components/AIBrand";
 import { Logo } from "@/components/Logo";
 import { quoteContextSchema } from "@/lib/sunberq-ai-context";
 import { buildEstimate, type PropertyType } from "@/lib/solar-estimate";
@@ -443,9 +444,9 @@ function Quote() {
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="sm:col-span-2 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-primary text-primary-foreground font-semibold shadow-soft hover:-translate-y-0.5 transition-transform"
+                  className="ai-on-solid sm:col-span-2 inline-flex items-center justify-center gap-2 h-12 rounded-full bg-ai text-ai-foreground hover:bg-ai/90 font-semibold shadow-soft hover:-translate-y-0.5 transition-transform"
                 >
-                  {submitting ? "Submitting…" : "Continue to SunBERQ AI"}{" "}
+                  {submitting ? "Submitting…" : <AIText text="Continue to SunBERQ AI" />}{" "}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
                 <p className="sm:col-span-2 text-xs text-muted-foreground text-center">
@@ -480,8 +481,14 @@ function Quote() {
 function Question({ q, hint, children }: { q: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">{q}</h1>
-      {hint && <p className="mt-2 text-sm text-muted-foreground">{hint}</p>}
+      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        <AIText text={q} />
+      </h1>
+      {hint && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          <AIText text={hint} />
+        </p>
+      )}
       <div className="mt-6">{children}</div>
     </div>
   );

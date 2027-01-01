@@ -19,6 +19,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Button } from "@/components/ui/button";
+import { AIBrand } from "@/components/AIBrand";
 import { Logo } from "@/components/Logo";
 import { quoteContextSchema, type QuoteContext } from "@/lib/sunberq-ai-context";
 
@@ -134,7 +135,9 @@ function SunberqAI() {
           <div className="flex min-w-0 items-center gap-3">
             <Logo variant="dark" size="sm" showWordmark={false} />
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase text-primary">SunBERQ AI</p>
+              <p className="text-sm font-bold">
+                <AIBrand />
+              </p>
               <h1 className="mt-1 text-xl font-bold leading-tight sm:text-3xl">
                 Your solar advisor
               </h1>
@@ -204,12 +207,14 @@ function SunberqAI() {
           </section>
         )}
 
-        <div className="mx-auto mt-4 flex h-[58vh] min-h-[400px] max-h-[720px] max-w-4xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-soft sm:mt-6 sm:h-[54vh] sm:min-h-[480px]">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+        <div className="mx-auto mt-4 flex h-[58vh] min-h-[400px] max-h-[720px] max-w-4xl flex-col overflow-hidden rounded-3xl border border-ai-border bg-card ai-callout sm:mt-6 sm:h-[54vh] sm:min-h-[480px]">
+          <div className="flex items-center justify-between gap-3 border-b border-ai-border bg-ai-surface px-4 py-3 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <Logo variant="dark" size="sm" showWordmark={false} />
               <div className="min-w-0">
-                <p className="font-semibold">SunBERQ AI</p>
+                <p className="font-semibold">
+                  <AIBrand />
+                </p>
                 <p className="text-xs text-muted-foreground">Solar systems, made clearer</p>
               </div>
             </div>
@@ -229,7 +234,11 @@ function SunberqAI() {
                 <>
                   <ConversationEmptyState
                     className="min-h-[130px] sm:min-h-[230px]"
-                    icon={<Logo variant="dark" size="sm" showWordmark={false} />}
+                    icon={
+                      <span className="rounded-2xl border border-ai-border bg-ai-surface px-5 py-3 text-xl">
+                        <AIBrand />
+                      </span>
+                    }
                     title="I'm SunBERQ AI"
                     description={
                       quoteContext
@@ -259,7 +268,7 @@ function SunberqAI() {
                     <MessageContent
                       className={
                         message.role === "user"
-                          ? "group-[.is-user]:bg-primary group-[.is-user]:text-primary-foreground"
+                          ? "group-[.is-user]:bg-ai group-[.is-user]:text-ai-foreground"
                           : undefined
                       }
                     >
@@ -285,7 +294,7 @@ function SunberqAI() {
               {status === "submitted" && (
                 <div className="flex items-center gap-3 px-2 py-2" aria-live="polite">
                   <Logo variant="dark" size="sm" showWordmark={false} />
-                  <Shimmer className="text-sm text-muted-foreground" duration={2}>
+                  <Shimmer className="text-sm text-ai" duration={2}>
                     SunBERQ AI is thinking
                   </Shimmer>
                 </div>
@@ -321,13 +330,14 @@ function SunberqAI() {
                 onChange={(event) => setInput(event.currentTarget.value)}
                 disabled={isGenerating}
                 rows={2}
-                className="min-h-14 max-h-36 text-sm"
+                className="min-h-14 max-h-36 text-sm focus-visible:ring-ai"
               />
               <PromptInputFooter className="justify-between border-t border-border px-3 py-2">
                 <span className="text-xs text-muted-foreground">
                   This conversation isn't saved after you leave.
                 </span>
                 <PromptInputSubmit
+                  className="bg-ai text-ai-foreground hover:bg-ai/90"
                   aria-label={isGenerating ? "Stop response" : "Send message"}
                   title={isGenerating ? "Stop response" : "Send message"}
                   status={status}

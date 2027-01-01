@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Network, Scale, Sparkles, Users } from "lucide-react";
+import { AIBrand } from "@/components/AIBrand";
 import { PageHeader } from "@/components/PageHeader";
 import { MarketplaceCTA } from "@/components/MarketplaceCTA";
 
@@ -48,8 +49,8 @@ function About() {
             </p>
             <p>
               For a homeowner, business, or factory, the first challenge is often knowing what to
-              ask. We bring guided assessments, SunBERQ AI, and an existing network of 8,000+ vendor
-              records into one customer journey.
+              ask. We bring guided assessments, <AIBrand />, and an existing network of 8,000+
+              vendor records into one customer journey.
             </p>
             <p>
               Our role is to help you make a more informed decision. Your selected professional

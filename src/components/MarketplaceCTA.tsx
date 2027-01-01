@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
+import { AIText } from "./AIBrand";
 
 export function MarketplaceCTA({
   title = "Ready to find your way to solar?",
@@ -11,14 +12,18 @@ export function MarketplaceCTA({
   return (
     <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-graphite px-6 py-10 text-graphite-foreground sm:px-12 sm:py-14">
+        <div className="ai-on-dark relative overflow-hidden rounded-[2rem] bg-graphite px-6 py-10 text-graphite-foreground sm:px-12 sm:py-14">
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sunlight">
                 Your solar journey
               </p>
-              <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
-              <p className="mt-4 leading-relaxed text-graphite-foreground/75">{description}</p>
+              <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
+                <AIText text={title} />
+              </h2>
+              <p className="mt-4 leading-relaxed text-graphite-foreground/75">
+                <AIText text={description} />
+              </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
               <Link

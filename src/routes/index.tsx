@@ -15,6 +15,7 @@ import {
   Sun,
 } from "lucide-react";
 import heroImage from "@/assets/hero-rooftop-light.jpg";
+import { AIBrand, AIText } from "@/components/AIBrand";
 import { MarketplaceCTA } from "@/components/MarketplaceCTA";
 import {
   Accordion,
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Discover the right solar solution for your home, business, or industry. Get intelligent recommendations with SunBERQ AI and connect with solar vendors across India — free for customers for now.",
+          "Discover the right solar solution for your home, business, or industry. Get intelligent recommendations with <AIBrand /> and connect with solar vendors across India — free for customers for now.",
       },
       { property: "og:title", content: "SunBERQ — India’s Solar Marketplace" },
       {
@@ -136,7 +137,7 @@ function HomePage() {
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Discover the right solar solution for your home, business, or industry. Get
-              intelligent recommendations with SunBERQ AI and connect with trusted solar vendors
+              intelligent recommendations with <AIBrand /> and connect with trusted solar vendors
               across India — completely free for customers for now.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -174,13 +175,15 @@ function HomePage() {
               fetchPriority="high"
               className="aspect-[5/4] w-full rounded-[2rem] object-cover shadow-elevated"
             />
-            <div className="absolute -bottom-6 left-4 right-4 rounded-3xl border border-border bg-card/95 p-5 shadow-elevated backdrop-blur sm:-left-6 sm:left-auto sm:right-6 sm:w-[350px]">
+            <div className="absolute -bottom-6 left-4 right-4 rounded-3xl border border-ai-border bg-ai-surface/95 p-5 ai-callout backdrop-blur sm:-left-6 sm:left-auto sm:right-6 sm:w-[350px]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <Sparkles className="h-5 w-5 text-primary" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ai/10">
+                  <Sparkles className="h-5 w-5 text-ai" />
                 </div>
                 <div>
-                  <p className="font-bold">SunBERQ AI</p>
+                  <p className="font-bold">
+                    <AIBrand />
+                  </p>
                   <p className="text-xs text-muted-foreground">Your intelligent solar advisor</p>
                 </div>
               </div>
@@ -247,14 +250,14 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="bg-graphite py-20 text-graphite-foreground sm:py-24">
+      <section className="ai-feature ai-on-dark py-20 text-graphite-foreground sm:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-graphite-foreground/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-sunlight">
               <Sparkles className="h-4 w-4" /> Core to the marketplace
             </div>
             <h2 className="mt-6 text-3xl font-bold leading-tight sm:text-5xl">
-              Meet SunBERQ AI.
+              Meet <AIBrand />.
               <br />
               Clarity before commitment.
             </h2>
@@ -265,7 +268,7 @@ function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/quote"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-ai-glow px-6 font-semibold text-graphite"
               >
                 Start my assessment <ArrowRight className="h-4 w-4" />
               </Link>
@@ -421,7 +424,7 @@ function HomePage() {
                 className="rounded-2xl border border-border bg-card px-5"
               >
                 <AccordionTrigger className="py-5 text-left font-semibold hover:no-underline">
-                  {faq.q}
+                  <AIText text={faq.q} />
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 leading-relaxed text-muted-foreground">
                   {faq.a}

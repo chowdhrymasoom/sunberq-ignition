@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Discover the right solar solution for your home, business, or industry. Get intelligent recommendations with <AIBrand /> and connect with solar vendors across India — free for customers for now.",
+          "Discover the right solar solution for your home, business, or industry. Get intelligent recommendations with SunBERQ AI and connect with solar vendors across India — free for customers for now.",
       },
       { property: "og:title", content: "SunBERQ — India’s Solar Marketplace" },
       {
